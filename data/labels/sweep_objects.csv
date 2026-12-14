@@ -15,3 +15,6 @@ C295000_4266000,2,312,748,other,built,high,0,dark-roof big-box store with car pa
 C295000_4309000,1,255,125,other,built,high,0,school building touching the cell edge
 C299000_4278000,1,680,840,other,built,high,0,retail strip with car park
 C299000_4297000,1,425,455,other,built,high,0,school building
+C303000_4317000,1,450,460,other,under_construction,high,0,housing subdivision under construction (house pads and a new street)
+C305000_4301000,1,370,575,other,built,low,0,municipal/utility complex about 90 x 100 m; no generator yard or cooling rows
+C305000_4301000,2,105,905,other,built,high,0,school building touching the cell corner
