@@ -1,0 +1,11 @@
+cell_id,obj,px,py,label,status,confidence,tells,note
+C278000_4294000,1,811,156,dc,built,high,3,rooftop cooling rows; generator yard along the east side; substation next door
+C278000_4294000,2,525,260,cant_tell,under_construction,low,0,graded pad with a grid of footings beside a road of flex warehouses
+C278000_4294000,3,435,495,cant_tell,under_construction,low,0,graded pad; no structure yet
+C278000_4294000,4,942,422,cant_tell,under_construction,low,0,graded pad touching the cell's east edge inside a DC campus; likely DC expansion but no tells yet
+C278000_4294000,5,210,146,warehouse,built,high,0,trailers at dock doors
+C278000_4294000,6,123,134,warehouse,built,high,0,trailers at dock doors
+C278000_4294000,7,328,134,warehouse,built,high,0,trailers at dock doors and trailer court
+C278000_4294000,8,155,303,warehouse,built,high,0,trailers parked at docks on the south-west side
+C278000_4294000,9,652,262,warehouse,built,low,0,flex warehouse about 110 x 85 m; truck court
+C278000_4294000,10,570,422,warehouse,built,low,0,flex warehouse about 85 x 110 m; truck court
