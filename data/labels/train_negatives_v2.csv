@@ -1,0 +1,61 @@
+site_id,label,status,confidence,tells,note
+R0001,other,built,high,0,school with bus lot
+R0003,other,built,high,0,school building
+R0004,other,built,high,0,school building
+R0006,other,built,high,0,school with bus lot
+R0007,other,built,high,0,school building
+R0008,other,built,high,0,school with rooftop solar
+R0009,other,built,high,0,hospital campus
+R0012,other,built,high,0,big-box store with car park
+R0016,other,built,high,0,school building
+R0017,other,built,high,0,school with bus lot
+R0018,other,built,high,0,school building
+R0020,other,built,high,0,school building
+R0021,other,built,low,0,dark-roof office/flex box with large car park; a few rooftop units and no generator yard
+R0023,other,built,high,0,hospital/medical campus
+R0024,other,built,high,0,school with bus lot
+R0025,other,built,high,0,school/sports campus
+R0026,other,built,high,0,detention facility
+R0028,other,built,high,0,school building
+R0029,other,built,high,0,retail/office buildings in a town center
+R0032,other,built,high,0,big-box store with car park
+R0033,other,built,high,0,outlet mall
+R0034,other,built,high,0,water treatment plant buildings
+R0038,other,built,low,0,large institutional/recreation building with car park
+R0040,other,built,high,0,school with bus lot
+R0041,other,built,high,0,home-improvement store with garden center
+R0042,other,built,high,0,big-box store with car park
+R0045,other,built,high,0,big-box store beside a graded pad
+R0048,other,built,high,0,town-center retail and garages
+R0050,other,built,high,0,school with bus lot
+R0051,other,built,high,0,school building
+R0052,other,built,high,0,retail strip with car park
+R0054,other,built,high,0,school with stadium
+R0055,other,built,high,0,two school buildings
+R0056,other,built,high,0,school building
+R0062,warehouse,built,high,0,three warehouses with trailers at dock doors
+R0063,other,built,high,0,two school buildings
+R0066,warehouse,built,high,0,trailers lined at docks
+R0069,other,built,low,0,large flat box beside a church campus; no docks or DC tells
+R0070,warehouse,built,high,0,trailers at dock doors on the west side
+R0071,other,built,high,0,hospital campus with helipad and garage
+R0074,other,built,high,0,hotel/resort building
+R0075,other,built,high,0,senior-living/apartment complex
+R0076,other,built,high,0,shopping center
+R0078,other,built,high,0,school with bus lot
+R0081,other,built,high,0,rail-yard maintenance buildings
+R0087,other,built,high,0,rail-station parking garage and walkway
+R0097,other,built,high,0,apartment block around a parking garage
+R0105,other,built,low,1,plant with silos/tanks and a row of covered bays along the east side; reads as food/beverage manufacturing not a DC
+R0106,other,built,high,0,office buildings and parking garage
+R0116,other,built,high,0,retail building with garage
+R0124,other,built,high,0,two big-box stores with car park
+R0125,other,built,low,0,U-shaped office/flex building with an inner truck yard
+R0126,other,built,high,0,big-box store with car park
+R0127,other,built,high,0,regional shopping mall
+R0132,other,built,high,0,retail strip
+R0133,other,built,high,0,big-box store with car park
+R0135,other,built,high,0,shopping center
+R0137,other,built,high,0,school with bus lot
+R0138,other,built,high,0,school building
+R0139,other,built,high,0,senior-living campus

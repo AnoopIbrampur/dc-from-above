@@ -34,6 +34,7 @@ GT = geo.ROOT / "data" / "ground_truth"
 DERIVED = geo.ROOT / "data" / "derived"
 OUT = geo.ROOT / "data" / "train" / "train_sites.geojson"
 NEG_MATCH_M = 50
+NEG_V2 = geo.ROOT / "data" / "labels" / "train_negatives_v2.csv"
 
 
 def _train_only(g: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
@@ -115,6 +116,14 @@ def build() -> gpd.GeoDataFrame:
             "n_features": 1, "sources": "county_loudoun",
             "max_area_m2": b.geometry.loc[m.index_right].area.values,
         }, geometry=b.geometry.loc[m.index_right].values, crs=geo.UTM)
+
+    # Amendment 2: hand-labeled random sample of non-DC candidate sites
+    v2 = pd.read_csv(NEG_V2)
+    v2 = v2[v2.label.isin(["dc", "warehouse", "other"])].set_index("site_id")
+    take = sites.site_id.isin(v2.index) & (sites.label == "")
+    sites.loc[take, "label"] = v2.loc[sites.site_id[take], "label"].values
+    sites.loc[take, "status"] = v2.loc[sites.site_id[take], "status"].values
+    sites.loc[take, "geom"] = "footprints_neg_v2"
 
     out = pd.concat([sites[sites.label != ""], lone_sites, small], ignore_index=True)
     out = gpd.GeoDataFrame(out, crs=geo.UTM).to_crs(geo.WGS84)

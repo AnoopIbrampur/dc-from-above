@@ -67,3 +67,21 @@ def test_sweep_files_are_consistent():
     for o in objs:
         assert o["label"] in LABELS and o["status"] in STATUSES and o["confidence"] in CONFIDENCE
         assert 0 <= float(o["px"]) <= 1000 and 0 <= float(o["py"]) <= 1000
+
+
+NEG_V2 = ROOT / "data/labels/train_negatives_v2.csv"
+NEG_V2_SAMPLE = ROOT / "data/labels/train_negatives_v2_sample.csv"
+
+
+@pytest.mark.skipif(not NEG_V2.exists(), reason="no Amendment 2 negatives yet")
+def test_amendment2_negatives_match_the_draw():
+    with NEG_V2.open(newline="") as fh:
+        rows = list(csv.DictReader(fh))
+    with NEG_V2_SAMPLE.open(newline="") as fh:
+        drawn = {r["site_id"] for r in csv.DictReader(fh)}
+    assert len(drawn) == 60
+    assert {r["site_id"] for r in rows} == drawn and len(rows) == 60
+    for r in rows:
+        assert None not in r and len(r) == len(HEADER), r
+        assert r["label"] in LABELS and r["status"] in STATUSES
+        assert r["confidence"] in CONFIDENCE
