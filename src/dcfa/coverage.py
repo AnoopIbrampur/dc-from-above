@@ -32,8 +32,24 @@ def point_coverage(points: gpd.GeoDataFrame, frame: gpd.GeoDataFrame) -> pd.Seri
     return pd.Series(p.index.isin(near.index), index=points.index)
 
 
-def main() -> None:
-    bld = gpd.read_parquet(DERIVED / "ms_buildings_nova_2500m2.parquet")
+SOURCES = {
+    "ms": "ms_buildings_nova_2500m2.parquet",
+    "county": "county_buildings_loudoun_2500m2.parquet",
+}
+
+
+def merge_touching(g: gpd.GeoDataFrame, gap_m: float = 1.0) -> gpd.GeoDataFrame:
+    """Dissolve footprints that touch (counties often split one building into roof parts)."""
+    u = g.to_crs(geo.UTM).geometry.buffer(gap_m).union_all().buffer(-gap_m)
+    parts = gpd.GeoDataFrame(geometry=list(getattr(u, "geoms", [u])), crs=geo.UTM)
+    parts["area_m2"] = parts.area.round()
+    return parts.to_crs(geo.WGS84)
+
+
+def run(source: str = "ms", merge: bool = False) -> dict:
+    bld = gpd.read_parquet(DERIVED / SOURCES[source])
+    if merge:
+        bld = merge_touching(bld)
     frame = bld[bld.area_m2 >= prereg.MIN_FOOTPRINT_M2]
     parcels = gpd.read_file(GT / "loudoun_dc_parcels.geojson")
     s = gpd.read_file(GT / "loudoun_structures.geojson")
@@ -43,7 +59,8 @@ def main() -> None:
     parcels["covered"] = parcel_coverage(parcels, frame)
     dc["covered"] = point_coverage(dc, frame)
 
-    result = {"frame_rule": f"ms-buildings footprint >= {prereg.MIN_FOOTPRINT_M2} m2"}
+    result = {"frame_rule": f"{source} footprint >= {prereg.MIN_FOOTPRINT_M2} m2"
+              + (" (touching parts merged)" if merge else "")}
     for status, grp in parcels.groupby("Built_Status"):
         result[f"parcels {status}"] = [int(grp.covered.sum()), len(grp)]
     for label, grp in [("structures BP < 2021", dc[dc.bp_year < 2021]),
@@ -53,10 +70,26 @@ def main() -> None:
     for year, grp in dc.groupby("bp_year"):
         if year >= 2015:
             result[f"structures BP {int(year)}"] = [int(grp.covered.sum()), len(grp)]
+    return result
+
+
+def main() -> None:
+    import sys
+
+    runs = {"ms": ("ms", False), "county": ("county", False), "county_merged": ("county", True)}
+    names = sys.argv[1:] or list(runs)
+    out = {}
+    for name in names:
+        out[name] = run(*runs[name])
+        print(f"\n## {name}")
+        for k, v in out[name].items():
+            print(f"{k:32s} {v if isinstance(v, str) else f'{v[0]}/{v[1]} = {v[0] / v[1]:.0%}'}")
     DERIVED.mkdir(parents=True, exist_ok=True)
-    (DERIVED / "frame_coverage_loudoun.json").write_text(json.dumps(result, indent=2))
-    for k, v in result.items():
-        print(f"{k:32s} {v if isinstance(v, str) else f'{v[0]}/{v[1]} = {v[0] / v[1]:.0%}'}")
+    path = DERIVED / "frame_coverage_loudoun.json"
+    prev = json.loads(path.read_text()) if path.exists() else {}
+    if "frame_rule" in prev:  # first version stored only the ms run
+        prev = {"ms": prev}
+    path.write_text(json.dumps({**prev, **out}, indent=2))
 
 
 if __name__ == "__main__":

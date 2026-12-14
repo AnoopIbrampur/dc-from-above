@@ -1,71 +1,215 @@
 {
-  "frame_rule": "ms-buildings footprint >= 10000 m2",
-  "parcels BUILT": [
-    61,
-    103
-  ],
-  "parcels BUILT/UNDER CONSTRUCTION": [
-    4,
-    7
-  ],
-  "parcels UNDER CONSTRUCTION": [
-    2,
-    29
-  ],
-  "structures BP < 2021": [
-    94,
-    133
-  ],
-  "structures BP >= 2021": [
-    1,
-    84
-  ],
-  "structures BP unknown": [
-    6,
-    6
-  ],
-  "structures BP 2015": [
-    7,
-    7
-  ],
-  "structures BP 2016": [
-    6,
-    6
-  ],
-  "structures BP 2017": [
-    11,
-    12
-  ],
-  "structures BP 2018": [
-    17,
-    21
-  ],
-  "structures BP 2019": [
-    8,
-    16
-  ],
-  "structures BP 2020": [
-    12,
-    22
-  ],
-  "structures BP 2021": [
-    0,
-    13
-  ],
-  "structures BP 2022": [
-    0,
-    21
-  ],
-  "structures BP 2023": [
-    0,
-    18
-  ],
-  "structures BP 2024": [
-    0,
-    14
-  ],
-  "structures BP 2025": [
-    1,
-    18
-  ]
+  "ms": {
+    "frame_rule": "ms footprint >= 10000 m2",
+    "parcels BUILT": [
+      61,
+      103
+    ],
+    "parcels BUILT/UNDER CONSTRUCTION": [
+      4,
+      7
+    ],
+    "parcels UNDER CONSTRUCTION": [
+      2,
+      29
+    ],
+    "structures BP < 2021": [
+      94,
+      133
+    ],
+    "structures BP >= 2021": [
+      1,
+      84
+    ],
+    "structures BP unknown": [
+      6,
+      6
+    ],
+    "structures BP 2015": [
+      7,
+      7
+    ],
+    "structures BP 2016": [
+      6,
+      6
+    ],
+    "structures BP 2017": [
+      11,
+      12
+    ],
+    "structures BP 2018": [
+      17,
+      21
+    ],
+    "structures BP 2019": [
+      8,
+      16
+    ],
+    "structures BP 2020": [
+      12,
+      22
+    ],
+    "structures BP 2021": [
+      0,
+      13
+    ],
+    "structures BP 2022": [
+      0,
+      21
+    ],
+    "structures BP 2023": [
+      0,
+      18
+    ],
+    "structures BP 2024": [
+      0,
+      14
+    ],
+    "structures BP 2025": [
+      1,
+      18
+    ]
+  },
+  "county": {
+    "frame_rule": "county footprint >= 10000 m2",
+    "parcels BUILT": [
+      76,
+      103
+    ],
+    "parcels BUILT/UNDER CONSTRUCTION": [
+      6,
+      7
+    ],
+    "parcels UNDER CONSTRUCTION": [
+      5,
+      29
+    ],
+    "structures BP < 2021": [
+      100,
+      133
+    ],
+    "structures BP >= 2021": [
+      34,
+      84
+    ],
+    "structures BP unknown": [
+      6,
+      6
+    ],
+    "structures BP 2015": [
+      7,
+      7
+    ],
+    "structures BP 2016": [
+      6,
+      6
+    ],
+    "structures BP 2017": [
+      12,
+      12
+    ],
+    "structures BP 2018": [
+      17,
+      21
+    ],
+    "structures BP 2019": [
+      9,
+      16
+    ],
+    "structures BP 2020": [
+      14,
+      22
+    ],
+    "structures BP 2021": [
+      8,
+      13
+    ],
+    "structures BP 2022": [
+      15,
+      21
+    ],
+    "structures BP 2023": [
+      11,
+      18
+    ],
+    "structures BP 2024": [
+      0,
+      14
+    ],
+    "structures BP 2025": [
+      0,
+      18
+    ]
+  },
+  "county_merged": {
+    "frame_rule": "county footprint >= 10000 m2 (touching parts merged)",
+    "parcels BUILT": [
+      77,
+      103
+    ],
+    "parcels BUILT/UNDER CONSTRUCTION": [
+      6,
+      7
+    ],
+    "parcels UNDER CONSTRUCTION": [
+      5,
+      29
+    ],
+    "structures BP < 2021": [
+      102,
+      133
+    ],
+    "structures BP >= 2021": [
+      34,
+      84
+    ],
+    "structures BP unknown": [
+      6,
+      6
+    ],
+    "structures BP 2015": [
+      7,
+      7
+    ],
+    "structures BP 2016": [
+      6,
+      6
+    ],
+    "structures BP 2017": [
+      12,
+      12
+    ],
+    "structures BP 2018": [
+      17,
+      21
+    ],
+    "structures BP 2019": [
+      9,
+      16
+    ],
+    "structures BP 2020": [
+      14,
+      22
+    ],
+    "structures BP 2021": [
+      8,
+      13
+    ],
+    "structures BP 2022": [
+      15,
+      21
+    ],
+    "structures BP 2023": [
+      11,
+      18
+    ],
+    "structures BP 2024": [
+      0,
+      14
+    ],
+    "structures BP 2025": [
+      0,
+      18
+    ]
+  }
 }
