@@ -249,3 +249,56 @@ Footprints closer than 100 m are merged into sites, unchanged. Areas are compute
 
 **Known limit, reported with every timing result:** in Loudoun, no frame source catches data
 centers permitted in 2024–2025, so the newest sites are under-represented.
+
+### Amendment 2 (adopted 2026-12-14, training side only, before any threshold was tuned)
+
+**Reason:**
+- Loudoun had 30 hand-labeled negatives, and only 1 of them was a site of the kind the test
+  frame holds: a cluster of footprints of at least 10,000 m².
+- Thresholds tuned on DC footprint clusters against small negative buildings would partly
+  learn building size, not the change from clearing to roof.
+
+**State when adopted:**
+- The test labels (v1) are committed. Nothing has been run on the test area.
+- Loudoun training sites had been rebuilt as footprint clusters (below). Their monthly
+  Sentinel-2 download had started.
+- One month of that download (2019-06) was looked at, only to check band values after a
+  SWIR-reading bug was fixed. No threshold, rule or score had been computed.
+
+**§4 is amended as follows:**
+
+1. **Training site geometry follows §3.1.**
+   - Sites are Loudoun county and Microsoft footprints of at least 10,000 m² in the train
+     area, merged at 100 m (`dcfa.train_sites`).
+   - A site is DC if it touches a train "Existing Data Center Parcel" or contains a
+     `COM_DATA_CENTER` structure point.
+   - Under-construction DC parcels that touch no footprint are kept as parcel-polygon sites,
+     flagged `geom=parcel`.
+   - The earlier hand-labeled negatives are kept. Those with no ≥10,000 m² site within 50 m
+     use their own ≥2,500 m² footprint, flagged `geom=small_footprint`.
+2. **New negatives.**
+   - **60** sites are drawn at random (seed 20261214) from the Loudoun candidate sites that
+     are not DC under item 1 and hold no earlier negative.
+   - Each is hand-labeled on NAIP 2025 under §3.3, with no Sentinel-2 output shown.
+   - A site the labeler calls `dc` stays in the set with that label. It is reported as a gap
+     in the county's DC layers.
+   - `cant_tell` sites are dropped and counted.
+
+**§5.6 is made concrete:**
+
+- **Objective:** site-level F1 for DC against everything else, pooled over the folds.
+  - Ties are broken by the smaller t1 grid index, then t2, then t3.
+  - Under-construction DC sites count as DC.
+- **Folds:** 5 km UTM blocks, assigned to 5 folds at random (seed 20261214).
+- **Grid:**
+  - t1 (NDVI) from 0.20 to 0.50 in steps of 0.05;
+  - t2 (BSI) from −0.10 to 0.20 in steps of 0.05;
+  - t3 (brightness) from 0.08 to 0.20 in steps of 0.02.
+- **The "≥ 10,000 m² of the site" condition in §5.5** cannot be measured from per-site
+  median series. Instead:
+  - it is taken as met by the frame's construction (every frame building is at least
+    10,000 m²), and the rule runs on the site median series;
+  - point-only sites are extracted over a 60 m-radius disc.
+  - This is a simplification and is reported as one.
+- After the search, the chosen thresholds, the grid of CV scores and their hash are
+  committed before the baseline sees the test area.
