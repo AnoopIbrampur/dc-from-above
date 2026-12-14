@@ -1,0 +1,30 @@
+point_id,site_id,verdict,tells_seen,note
+VA-11790#0,VA-11790,plausible,1,DC-style building at circle edge with a row of side units; resolution too low for a second tell
+VA-30142#0,VA-30142,plausible,1,large building with units along its sides but also a truck/trailer court
+VA-52173#0,VA-52173,rejected,0,graded empty building pad inside circle; no building or DC tells yet (construction site)
+VA-52221#0,VA-52221,plausible,1,large building at circle edge with rooftop equipment; office-park setting
+VA-52281#0,VA-52281,plausible,0,office buildings and parking; no visible tells
+VA-52299#0,VA-52299,plausible,0,office/flex buildings; no visible tells
+VA-52432#0,VA-52432,confirmed,2,row of generator enclosures along a large building with no loading docks; construction continuing
+VA-52820#0,VA-52820,confirmed,2,campus of long buildings with generator rows on both sides; no truck courts
+VA-53197#0,VA-53197,rejected,0,small industrial buildings and yards only; no large building
+VA-53259#0,VA-53259,rejected,0,farm field and forest; no building
+VA-60353#0,VA-60353,plausible,1,large commercial building with rooftop equipment
+VA-71804#0,VA-71804,plausible,0,large dark-roof building at circle edge; no visible tells
+VA-72296#0,VA-72296,plausible,0,office buildings; no visible tells
+VA-72367#0,VA-72367,confirmed,3,dense rooftop cooling-unit grid; generator rows; no docks
+VA-74063#0,VA-74063,plausible,0,warehouse buildings with truck courts and trailers inside circle
+VA-74063#1,VA-74063,plausible,0,same warehouse block as #0
+VA-74063#5,VA-74063,confirmed,2,building with generator rows on one side and rooftop units
+VA-74150#0,VA-74150,confirmed,2,two long buildings with generator rows between them; no docks
+VA-74150#1,VA-74150,confirmed,2,same campus as #0
+VA-74239#0,VA-74239,confirmed,3,rooftop cooling-unit grid; generator row; fuel tanks and equipment yard
+VA-74241#0,VA-74241,confirmed,2,DC with generator rows at the circle's east edge (borderline touch); a building under construction inside the circle
+VA-74288#0,VA-74288,rejected,0,forest and a cleared utility corridor; one small building
+VA-74332#0,VA-74332,rejected,0,active earthwork construction site inside circle; no generator pads or substation visible yet (construction site)
+VA-74336#0,VA-74336,plausible,0,flex/warehouse-style buildings; trucks nearby
+VA-74336#1,VA-74336,plausible,0,same block as #0
+VA-74341#0,VA-74341,rejected,0,logged/clear-cut forest; no building
+VA-74348#0,VA-74348,rejected,0,large graded field touching circle; no building yet (construction site)
+VA-74348#1,VA-74348,rejected,0,same graded field as #0 (construction site)
+VA-74349#0,VA-74349,confirmed,2,DC campus with generator rows and rooftop units touching circle
