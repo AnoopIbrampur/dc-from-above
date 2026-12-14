@@ -12,7 +12,8 @@ waits on the amendment decision in §4.
 | at least one confident Census geocode (`dcfa.geocode`, rules in docs/LOCATING.md) | 24 |
 | photo check on NAIP 2025: **confirmed** (2+ data-center tells at the point) | **8** |
 | photo check: plausible (large building, fewer than 2 tells; not counted as located) | 9 |
-| photo check: rejected | 7 |
+| photo check: construction site, no tells yet (not counted as located; see LOCATING.md amendment) | 3 |
+| photo check: rejected | 4 |
 
 **Located sites by county:**
 
@@ -30,18 +31,18 @@ waits on the amendment decision in §4.
 |---|---|
 | Confirmed | VA-74239 (Fairfax), VA-74241 and VA-74349 (Prince William) |
 | Plausible | VA-71804, VA-72296, VA-74336 (Fairfax) |
-| Rejected | VA-74332 (Fairfax): an active earthwork site with no data-center tells yet |
+| Construction, no tells yet | VA-74332 (Fairfax): active earthwork at the address |
 | Not geocoded | VA-74262, VA-74342 (Prince William), VA-74118 (Manassas city) |
 
 **Why sites were lost:**
 
 - **No address in the permit (5 sites):** the clause names a technology park, a highway
   intersection, or "near Boydton". All 5 are outside Northern Virginia.
-- **Census found no match (17 sites):** mostly new streets in new data-center parks, such as
+- **Census found no match for any address (16 sites):** mostly new streets in new data-center parks, such as
   Hyperspace Lane, Memphis Plaza and Deacon Falls Drive. TIGER lags construction.
 - **County mismatch (1 site):** for VA-74262, Census puts 9905 Godwin Dr in Manassas city,
-  while the DEQ listing says Prince William. The rule drops the point rather than guess which
-  is right.
+  while the DEQ listing says Prince William; its other two addresses had no match. The rule
+  drops the point rather than guess which is right. (Both are test area.)
 
 **Caveats:**
 

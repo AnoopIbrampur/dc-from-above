@@ -27,6 +27,21 @@ Written 2026-12-14, before any review chip was looked at.
    reported separately and are not used as located sites. The verdicts are written to
    `data/ground_truth/deq_photo_check.csv`.
 
+## Amendment 2026-12-14: rule gap found during review
+
+The rule above defines **rejected** as "no large building or construction site touches the
+circle", but it has no verdict for a construction site with no data-center tells yet. While
+reviewing, four points (3 sites: VA-52173, VA-74332, VA-74348) were first marked rejected even
+though their notes describe construction sites. That contradicts the rule's own wording, so they
+are recoded to a fourth verdict:
+
+- **construction_no_tells:** a graded pad or active earthwork touches the circle, but no
+  generator pads, substation or building are visible yet.
+
+These sites are **not** counted as located (the located count stays 8). They are kept apart
+because they are the kind of site the Phase 4 timing analysis needs. VA-74341 (a clear-cut
+forest, not graded) stays rejected.
+
 ## Who checks
 
 The photo check was done by Claude (an AI model) reading the chips, under the rules above.
