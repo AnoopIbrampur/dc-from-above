@@ -47,7 +47,12 @@ def merge_touching(g: gpd.GeoDataFrame, gap_m: float = 1.0) -> gpd.GeoDataFrame:
 
 
 def run(source: str = "ms", merge: bool = False) -> dict:
-    bld = gpd.read_parquet(DERIVED / SOURCES[source])
+    if source == "county+ms":
+        bld = pd.concat([gpd.read_parquet(DERIVED / SOURCES[k])[["area_m2", "geometry"]]
+                         for k in ("county", "ms")], ignore_index=True)
+        bld = gpd.GeoDataFrame(bld, crs=geo.WGS84)
+    else:
+        bld = gpd.read_parquet(DERIVED / SOURCES[source])
     if merge:
         bld = merge_touching(bld)
     frame = bld[bld.area_m2 >= prereg.MIN_FOOTPRINT_M2]
@@ -76,7 +81,8 @@ def run(source: str = "ms", merge: bool = False) -> dict:
 def main() -> None:
     import sys
 
-    runs = {"ms": ("ms", False), "county": ("county", False), "county_merged": ("county", True)}
+    runs = {"ms": ("ms", False), "county": ("county", False), "county_merged": ("county", True),
+            "county+ms": ("county+ms", False)}
     names = sys.argv[1:] or list(runs)
     out = {}
     for name in names:

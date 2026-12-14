@@ -211,5 +211,76 @@
       0,
       18
     ]
+  },
+  "county+ms": {
+    "frame_rule": "county+ms footprint >= 10000 m2",
+    "parcels BUILT": [
+      80,
+      103
+    ],
+    "parcels BUILT/UNDER CONSTRUCTION": [
+      6,
+      7
+    ],
+    "parcels UNDER CONSTRUCTION": [
+      6,
+      29
+    ],
+    "structures BP < 2021": [
+      104,
+      133
+    ],
+    "structures BP >= 2021": [
+      35,
+      84
+    ],
+    "structures BP unknown": [
+      6,
+      6
+    ],
+    "structures BP 2015": [
+      7,
+      7
+    ],
+    "structures BP 2016": [
+      6,
+      6
+    ],
+    "structures BP 2017": [
+      12,
+      12
+    ],
+    "structures BP 2018": [
+      19,
+      21
+    ],
+    "structures BP 2019": [
+      10,
+      16
+    ],
+    "structures BP 2020": [
+      15,
+      22
+    ],
+    "structures BP 2021": [
+      8,
+      13
+    ],
+    "structures BP 2022": [
+      15,
+      21
+    ],
+    "structures BP 2023": [
+      11,
+      18
+    ],
+    "structures BP 2024": [
+      0,
+      14
+    ],
+    "structures BP 2025": [
+      1,
+      18
+    ]
   }
 }
