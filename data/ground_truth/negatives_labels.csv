@@ -1,0 +1,41 @@
+structure_id,label,status,confidence,note
+13975,warehouse,built,high,trailers at dock doors and a truck court
+18474,warehouse,built,high,dock doors with trucks along one side
+21617,other,built,high,small building in a contractor yard
+34661,other,built,low,flex office with parking; no docks visible
+36444,other,built,high,small office/flex building
+42049,other,built,high,small flex building
+51164,other,built,low,narrow flex building; docks unclear
+51241,other,built,low,rooftop mechanical units but only one DC tell
+51307,warehouse,built,low,trailers parked beside building; docks not clearly visible
+54816,warehouse,built,low,flex rows with dock doors on a shared truck court
+54842,warehouse,built,low,same flex-court layout as 54816
+55958,warehouse,built,high,box trucks at docks along the side
+59773,other,built,high,small industrial building in an equipment yard
+63278,warehouse,built,high,trailers at dock doors along one side
+66027,warehouse,built,low,box trucks at the north side; docks partly hidden
+66041,warehouse,built,high,trailers and trucks at docks on the south side
+66052,warehouse,built,high,trucks and vans along the dock side
+66615,other,built,high,office complex
+69138,warehouse,built,low,trailers nearby; docks not obvious
+69151,warehouse,built,high,two buildings sharing a truck court with trailers at docks
+69153,warehouse,built,high,large building with trailers along the dock side
+69197,other,built,high,small building with a vehicle lot
+69209,warehouse,built,low,truck and van parking at the rear dock side
+71974,other,built,high,small building at a bus depot
+72565,warehouse,built,high,dock side with trailers
+78465,warehouse,built,high,trucks in the dock drive between buildings
+78471,warehouse,built,high,trucks along the dock side
+80891,dc,built,low,rooftop cooling-unit grid and no docks; neighbouring building has rows of units; county codes it heavy industrial
+86210,other,built,high,office building beside airport hangars
+94762,other,built,high,building in a quarry/contractor yard
+95436,other,built,high,small building
+97238,warehouse,built,high,docks with trucks on both long sides
+97362,other,built,high,small industrial buildings
+98229,warehouse,built,low,trailer lot next to building; dock side partly visible
+109450,other,built,low,flex/office building in woods
+117669,warehouse,built,low,trucks at the south side
+118171,other,built,low,plain roof; no docks visible
+123563,warehouse,built,high,long building with docks and trailers
+131709,warehouse,built,low,recessed truck court at one corner
+132499,warehouse,built,low,bay doors facing a shared court with trucks
