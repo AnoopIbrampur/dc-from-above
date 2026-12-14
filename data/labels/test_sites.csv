@@ -87,3 +87,35 @@ T0084,warehouse,built,high,0,trailers at dock doors on the south side
 T0085,other,built,high,0,office buildings
 T0086,other,built,low,1,windowless plain box with no docks but no other tell; possible new DC shell
 T0087,other,built,high,0,ball field (footprint false positive)
+T0088,other,built,high,0,school building
+T0089,other,built,high,0,school with fields
+T0090,other,built,low,1,building with heavy rooftop mechanical equipment and a large car park (lab/office/plant)
+T0091,other,built,high,0,home-improvement store
+T0092,warehouse,built,high,0,flex/warehouse buildings with docks and truck courts
+T0093,warehouse,built,low,0,mixed flex/warehouse row with trucks at some docks
+T0094,warehouse,built,low,0,two long flex buildings with vans/trucks between them; substation across the road
+T0095,other,built,high,0,shopping center
+T0096,other,built,high,0,shopping center
+T0097,warehouse,built,high,0,trailers at dock doors and a truck court
+T0098,other,built,high,0,hotel/resort building
+T0099,warehouse,built,low,0,flex/warehouse buildings with dock sides
+T0100,warehouse,built,low,0,dark-roof flex building with vans and trucks along one side; substation next door
+T0101,other,built,high,0,church/school building
+T0102,cant_tell,under_construction,low,0,bare graded pad (building demolished or not yet built); no structure
+T0103,other,built,high,0,big-box retail with car park
+T0104,dc,built,high,2,two windowless halls with rooftop unit rows and generator enclosures along the north sides; no docks
+T0105,other,built,high,0,office campus with parking garages
+T0106,other,built,high,0,school campus with stadium
+T0107,other,built,high,0,office building
+T0108,other,built,high,0,apartment block around a parking garage
+T0109,other,built,high,0,shopping center
+T0110,other,built,high,0,office building and parking garage
+T0111,other,built,high,0,retail strip
+T0112,other,built,high,0,school campus
+T0113,other,built,high,0,school campus with stadium
+T0114,other,built,high,0,big-box retail with car park
+T0115,other,built,high,0,two big-box stores with car parks
+T0116,other,built,high,0,aircraft hangar/museum complex at the airport
+T0117,other,built,high,0,big-box retail with car park
+T0118,other,built,low,0,long narrow building in open land near the airport; few vehicles; purpose unclear
+T0119,other,built,high,0,retail building with car park
