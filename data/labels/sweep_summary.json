@@ -1,0 +1,18 @@
+{
+  "cells_swept": 40,
+  "eligible_cells": 2007,
+  "match_m": 100,
+  "objects": 42,
+  "by_label_in_frame": {
+    "cant_tell|out": 4,
+    "dc|out": 1,
+    "other|out": 14,
+    "other|in": 12,
+    "warehouse|out": 6,
+    "warehouse|in": 5
+  },
+  "dc_swept": 1,
+  "dc_missed_by_frame": 1,
+  "missed_dc_weight": 50.175,
+  "missed_dc_weighted_estimate": 50.175
+}

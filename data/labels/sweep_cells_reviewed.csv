@@ -7,10 +7,10 @@ C272000_4300000,0,suburban housing and golf course
 C274000_4305000,0,rural estates and pasture
 C275000_4283000,0,farms and estates; part of a solar farm in the NW corner (not a building or construction area)
 C278000_4294000,10,Gainesville industrial area: one DC; three graded pads; six warehouses (smaller flex buildings under ~9000 m2 skipped)
-C278000_4306000,0,woods, pasture and suburban housing
+C278000_4306000,0,woods; pasture and suburban housing
 C282000_4282000,0,farms and woods
 C286000_4288000,0,suburban housing and woods
-C286000_4301000,0,housing; a school and self-storage rows, each building well under 100 x 100 m
+C286000_4301000,0,housing; a school and self-storage rows; each building well under 100 x 100 m
 C288000_4281000,1,school; high-school stadium at the west edge (its building lies outside the cell)
 C290000_4281000,0,wooded large-lot housing
 C291000_4280000,0,wooded large-lot housing
@@ -28,12 +28,14 @@ C301000_4309000,0,suburban housing
 C303000_4300000,0,suburban housing
 C303000_4317000,1,large-lot housing; a housing subdivision under construction
 C304000_4305000,0,housing along the interstate; small commercial buildings only
-C304000_4318000,0,large estates, park and the Potomac falls
+C304000_4318000,0,large estates; park and the Potomac falls
 C305000_4301000,2,housing; a utility/municipal complex; a school touching the SW corner
 C309000_4295000,0,dense housing; one school under the size bar
-C310000_4308000,1,housing, interstate and a rail yard with shop buildings
+C310000_4308000,1,housing; interstate and a rail yard with shop buildings
 C312000_4293000,8,Springfield industrial park and office park; five warehouses over the size bar (smaller flex units skipped); one large construction site
-C312000_4299000,2,housing, golf course and a commercial strip; two retail buildings over the size bar
+C312000_4299000,2,housing; golf course and a commercial strip; two retail buildings over the size bar
 C314000_4301000,2,apartments and housing; two buildings touching the edges
 C315000_4301000,5,housing with Baileys Crossroads towers and retail along the east and north edges
 C316000_4295000,1,housing and a school; a small substation at the south edge (under the size bar)
+C318000_4288000,1,housing and a high school
+C318000_4291000,3,woods; housing and a Route 1 commercial strip

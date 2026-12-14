@@ -105,5 +105,32 @@ def match_frame(points: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
     return out
 
 
+def summary(eligible_cells: int) -> dict:
+    """Frame miss rate in the sweep (§3.2a): swept DC sites not in the frame, with weights."""
+    import json
+
+    pts = match_frame(to_points(read_objects()))
+    dc = pts[pts.label == "dc"]
+    missed = int((~dc.in_frame).sum())
+    out = {
+        "cells_swept": sum(1 for _ in OBJECTS.with_name("sweep_cells_reviewed.csv").open()) - 1,
+        "eligible_cells": eligible_cells,
+        "match_m": MATCH_M,
+        "objects": len(pts),
+        "by_label_in_frame": {f"{k[0]}|{'in' if k[1] else 'out'}": int(v)
+                              for k, v in pts.groupby(["label", "in_frame"]).size().items()},
+        "dc_swept": len(dc),
+        "dc_missed_by_frame": missed,
+        "missed_dc_weight": eligible_cells / 40,
+        "missed_dc_weighted_estimate": missed * eligible_cells / 40,
+    }
+    path = OBJECTS.parent / "sweep_summary.json"
+    path.write_text(json.dumps(out, indent=2) + "\n")
+    pts.drop(columns="geometry").assign(
+        x_utm=pts.geometry.x.round(1), y_utm=pts.geometry.y.round(1)
+    ).to_csv(OBJECTS.parent / "sweep_objects_matched.csv", index=False)
+    return out
+
+
 if __name__ == "__main__":
     print(render_all(), "cells rendered")

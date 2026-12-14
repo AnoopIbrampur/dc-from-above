@@ -37,3 +37,7 @@ C315000_4301000,3,935,550,other,built,high,0,office tower and garage touching th
 C315000_4301000,4,920,720,other,built,high,0,dark-roof commercial building touching the east edge
 C315000_4301000,5,800,60,other,built,high,0,shopping center touching the north edge
 C316000_4295000,1,410,410,other,built,high,0,school with track
+C318000_4288000,1,180,500,other,built,high,0,high school building with stadium
+C318000_4291000,1,650,780,other,built,high,0,shopping center
+C318000_4291000,2,960,340,other,built,high,0,big-box store touching the east edge
+C318000_4291000,3,440,60,other,built,high,0,school touching the north edge

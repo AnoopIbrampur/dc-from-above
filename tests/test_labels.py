@@ -48,3 +48,24 @@ def test_every_frame_site_labeled_once():
     frame = json.loads(FRAME.read_text())
     frame_ids = {f["properties"]["site_id"] for f in frame["features"]}
     assert set(ids) == frame_ids
+
+
+SWEEP_CELLS = ROOT / "data/labels/sweep_cells_reviewed.csv"
+SWEEP_OBJECTS = ROOT / "data/labels/sweep_objects.csv"
+
+
+@pytest.mark.skipif(not SWEEP_OBJECTS.exists(), reason="no sweep labels yet")
+def test_sweep_files_are_consistent():
+    with SWEEP_CELLS.open(newline="") as fh:
+        cells = list(csv.DictReader(fh))
+    with SWEEP_OBJECTS.open(newline="") as fh:
+        objs = list(csv.DictReader(fh))
+    assert all(len(r) == 3 and None not in r for r in cells)
+    assert all(len(r) == 9 and None not in r for r in objs)
+    assert len({c["cell_id"] for c in cells}) == len(cells)
+    per_cell = {c["cell_id"]: int(c["n_objects"]) for c in cells}
+    for cid, n in per_cell.items():
+        assert n == sum(o["cell_id"] == cid for o in objs), cid
+    for o in objs:
+        assert o["label"] in LABELS and o["status"] in STATUSES and o["confidence"] in CONFIDENCE
+        assert 0 <= float(o["px"]) <= 1000 and 0 <= float(o["py"]) <= 1000
