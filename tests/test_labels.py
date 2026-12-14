@@ -35,9 +35,7 @@ def test_label_rows_are_well_formed():
         assert conf in CONFIDENCE, row
         assert tells.isdigit() and 0 <= int(tells) <= 4, row
         if label == "dc":
-            # rule 3.3: a DC needs at least two tells, unless the status is
-            # under construction (tells may not exist yet; such rows are low)
-            assert int(tells) >= 2 or status == "under_construction", row
+            assert int(tells) >= 2, row  # rule 3.3: a DC needs at least two tells
 
 
 @pytest.mark.skipif(not TEST_LABELS.exists(), reason="no test labels yet")
