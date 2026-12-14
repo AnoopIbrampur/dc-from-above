@@ -18,6 +18,7 @@ import pandas as pd
 import planetary_computer
 import rasterio
 from rasterio.features import geometry_mask
+from rasterio.windows import bounds as window_bounds
 from rasterio.windows import from_bounds
 
 from dcfa import geo, http, prereg
@@ -77,17 +78,21 @@ def site_stats(item: dict, sites: gpd.GeoDataFrame) -> pd.DataFrame:
                     win = win.__class__(win.col_off, win.row_off, max(1, win.width),
                                         max(1, win.height))
                 tr = ref.window_transform(win)
-                inside = ~geometry_mask([geom], (int(win.height), int(win.width)), tr,
-                                        all_touched=True)
-                scl_src = srcs["SCL"]
-                scl = scl_src.read(1, window=from_bounds(*geom.bounds, scl_src.transform),
-                                   out_shape=(int(win.height), int(win.width)),
-                                   boundless=True, fill_value=0)
-                ok = inside & np.isin(scl, CLEAR_SCL)
+                shape = (int(win.height), int(win.width))
+                inside = ~geometry_mask([geom], shape, tr, all_touched=True)
+                # every band (10 m, 20 m) is read over the same ground box, on the 10 m grid
+                box = window_bounds(win, ref.transform)
+
+                def read(band: str, box=box, shape=shape) -> np.ndarray:
+                    src = srcs[band]
+                    return src.read(1, window=from_bounds(*box, src.transform), out_shape=shape,
+                                    boundless=True, fill_value=0)
+
+                ok = inside & np.isin(read("SCL"), CLEAR_SCL)
                 row = {"site_id": sid, "n_px": int(inside.sum()), "n_clear": int(ok.sum())}
                 for b in BANDS:
                     if ok.any():
-                        v = srcs[b].read(1, window=win, boundless=True, fill_value=0)
+                        v = read(b)
                         row[b] = float(np.median(v[ok]) - off) / 10_000
                     else:
                         row[b] = np.nan
