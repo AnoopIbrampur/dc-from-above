@@ -42,7 +42,9 @@ The frame becomes the union of the following. Sites are then merged at 100 m as 
    for Manassas city, Manassas Park and Fairfax city, which the county layers do not cover.
 3. **Planned buildings** of at least 10,000 m²:
    - Fairfax's "Buildings Planned" layer, with STATUS in Plan Approved, Start Construction,
-     Framing Complete, Final Inspection or Ready for Occupancy (about 270 records);
+     Framing Complete, Final Inspection or Ready for Occupancy (**26** records at 10,000 m² or
+     more in true area; an earlier draft said about 270, which came from a prefilter in
+     web-Mercator units that inflate areas about 1.6× here);
    - Prince William's footprints with StructureStatus = Pending (1 record).
 
    This part **cannot be validated on Loudoun**, because no equivalent Loudoun layer was found.

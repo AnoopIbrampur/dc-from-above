@@ -1,0 +1,22 @@
+{
+  "built": "2026-12-14",
+  "rule": "PREREGISTRATION Amendment 1",
+  "features_by_source": {
+    "microsoft": 434,
+    "county_fairfax": 309,
+    "county_prince_william": 205,
+    "deq": 27,
+    "fairfax_planned": 26,
+    "deq_point_only": 2
+  },
+  "sites": 436,
+  "sites_with_deq_point": 8,
+  "sweep_cells": 40,
+  "sweep_eligible_cells": 2007,
+  "fallback_triggered": false,
+  "sha256": {
+    "frame_buildings.geojson": "58276636ff28eec69c7be7f967973f2d779de203c8cc747b75b0add415673692",
+    "frame_sites.geojson": "abcf631223bbf1b7caa6e4c41dd282b1d86e77a4ad5b8f5825fd3313b06ad703",
+    "sweep_cells.geojson": "7e201f669a73f3c4aa7901d3d5c0bf3d38300dd509c4c3d8706167cdb7450ae2"
+  }
+}
