@@ -1,1 +1,33 @@
 site_id,label,status,confidence,tells,note
+T0000,other,built,high,0,residential/senior-living complex
+T0001,other,built,high,0,school building
+T0002,other,built,high,0,running track and field (footprint false positive)
+T0003,other,built,high,0,big-box retail with large parking lot
+T0004,dc,built,high,3,three long halls with rows of generator enclosures between them; substation at corner; no truck court
+T0005,warehouse,built,low,0,large roof with skylight grid; trailers parked at side docks
+T0006,other,built,high,0,big-box retail with large parking lot
+T0007,other,built,high,0,big-box retail with large parking lot
+T0008,other,built,high,0,stadium and athletic fields
+T0009,other,built,high,0,school with rooftop solar
+T0010,warehouse,built,low,0,two large plain buildings with truck/trailer yard at one side
+T0011,other,built,high,0,shopping center
+T0012,other,built,high,0,school with track
+T0013,other,built,high,0,big-box retail with large parking lot
+T0014,other,built,high,0,school building
+T0015,dc,built,low,2,row of identical enclosures along north side and no docks; substation next door; older roof
+T0016,other,built,high,0,school with rooftop solar
+T0017,other,built,high,0,athletic field (footprint false positive)
+T0018,other,built,high,0,stadium and ball field
+T0019,dc,built,low,2,DEQ point-only site on the road; the permitted campus (generator rows) lies ~150 m east (see T0020 and Phase 1 photo check)
+T0020,dc,built,high,2,DEQ point-only site; adjacent campus halls with generator rows along both sides and no docks
+T0021,other,built,high,0,school building
+T0022,other,built,high,0,school campus with stadium
+T0023,other,built,high,0,ball fields (footprint false positive)
+T0024,other,built,low,0,athletic fields; north half of chip has no NAIP data (tile edge) - re-render
+T0025,other,built,high,0,school with track
+T0026,warehouse,built,high,0,trailers at dock doors and a large truck court
+T0027,warehouse,built,high,0,two buildings with trailers at docks
+T0028,dc,built,high,2,two long halls with a central yard of identical generator enclosures; no trailers; next to a DC under construction
+T0029,warehouse,built,high,0,trailers at dock doors along one side
+T0030,warehouse,built,high,0,trailer parking and docks along the south side; rooftop panels
+T0031,warehouse,built,high,0,long building with docks on both sides

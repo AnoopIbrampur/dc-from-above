@@ -44,6 +44,34 @@ def read_chip(item: dict, lon: float, lat: float, half_m: float) -> np.ndarray:
     return np.moveaxis(arr, 0, -1)
 
 
+def items_in_box(lon: float, lat: float, half_m: float, year: int) -> list[dict]:
+    """NAIP items of `year` intersecting a square of half-size half_m around the point."""
+    dlat = half_m / 111_000
+    dlon = half_m / (111_000 * np.cos(np.radians(lat)))
+    d = http.fetch_json(f"{PC_STAC}/search", method="POST", json_body={
+        "collections": ["naip"], "limit": 50,
+        "bbox": [lon - dlon, lat - dlat, lon + dlon, lat + dlat],
+        "datetime": f"{year}-01-01/{year}-12-31"})
+    return sorted(d["features"], key=lambda f: f["properties"]["datetime"])
+
+
+def read_mosaic(lon: float, lat: float, year: int, half_m: float) -> np.ndarray | None:
+    """Like read_chip, but fills tile-edge gaps from neighbouring tiles of the same year."""
+    out = None
+    for item in reversed(items_in_box(lon, lat, half_m, year)):  # newest first
+        arr = read_chip(item, lon, lat, half_m)
+        if out is None:
+            out = arr
+        else:
+            if arr.shape != out.shape:
+                continue
+            gap = (out == 0).all(axis=-1)
+            out[gap] = arr[gap]
+        if not (out == 0).all(axis=-1).any():
+            break
+    return out
+
+
 def chip(lon: float, lat: float, year: int, half_m: float = 250, tag: str = "") -> Path | None:
     """Cached PNG of NAIP `year` centred on (lon, lat); None if no coverage that year."""
     name = f"{tag or f'{lon:.5f}_{lat:.5f}'}_{year}_{int(half_m)}.png"

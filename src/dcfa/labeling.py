@@ -37,10 +37,9 @@ def render_site(site_id: str, geom_wgs, year: int = 2025) -> Path | None:
     c = g_utm.centroid
     half = site_half_m(g_utm)
     lon, lat = Transformer.from_crs(geo.UTM, geo.WGS84, always_xy=True).transform(c.x, c.y)
-    item = naip.item_for_year(lon, lat, year)
-    if item is None:
+    arr = naip.read_mosaic(lon, lat, year, half)
+    if arr is None:
         return None
-    arr = naip.read_chip(item, lon, lat, half)
     img = Image.fromarray(arr).resize((TILE_PX, TILE_PX))
     d = ImageDraw.Draw(img)
     ring = g_utm.exterior.coords if g_utm.geom_type == "Polygon" else g_utm.buffer(30).exterior.coords
