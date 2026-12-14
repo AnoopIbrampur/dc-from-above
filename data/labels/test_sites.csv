@@ -297,7 +297,7 @@ T0294,cant_tell,under_construction,low,0,cleared/graded pad beside a remaining s
 T0295,other,built,high,0,parking garage with office/hotel
 T0296,other,built,high,0,apartment/hotel buildings by a marina
 T0297,other,built,high,0,school building
-T0298,other,built,high,0,industrial plant with silos, stack and a row of cooling-tower cells; substation adjacent; not a DC layout
+T0298,other,built,high,0,industrial plant with silos; stack and a row of cooling-tower cells; substation adjacent; not a DC layout
 T0299,warehouse,built,low,0,long box with trucks/trailers parked at the east end
 T0300,other,built,high,0,office building with glass atria
 T0301,other,built,high,0,large government/institutional building
@@ -310,11 +310,11 @@ T0307,other,built,high,0,school building
 T0308,warehouse,built,low,0,flex-industrial building with roll-up doors among similar buildings
 T0309,warehouse,built,high,0,dock doors lined with trailers on two sides
 T0310,other,built,high,0,retail center
-T0311,other,built,low,0,long building beside the highway; part white roof, part dark roof with markings (possibly rooftop parking/depot)
+T0311,other,built,low,0,long building beside the highway; part white roof; part dark roof with markings (possibly rooftop parking/depot)
 T0312,other,built,high,0,dense urban light-industrial/commercial blocks
-T0313,other,built,high,0,mixed-use apartments, offices and garages
+T0313,other,built,high,0,mixed-use apartments; offices and garages
 T0314,other,built,high,0,office tower with parking podium
-T0315,other,built,high,0,mixed-use urban district (apartments, retail, offices)
+T0315,other,built,high,0,mixed-use urban district (apartments; retail; offices)
 T0316,other,built,high,0,office towers and garages in a dense center
 T0317,other,built,high,0,hospital campus
 T0318,other,built,high,0,apartment complex around a parking garage
@@ -328,7 +328,7 @@ T0325,other,built,high,0,large office campus with garages
 T0326,other,built,high,0,shopping mall with parking garages and towers
 T0327,other,built,high,0,regional shopping mall with garages
 T0328,other,built,high,0,apartment complex around a parking garage
-T0329,other,built,high,0,apartments, sports hall and offices
+T0329,other,built,high,0,apartments; sports hall and offices
 T0330,other,built,high,0,apartment/hotel block with garage
 T0331,other,built,high,0,shopping center
 T0332,other,built,high,0,school building
@@ -353,7 +353,7 @@ T0350,warehouse,built,high,0,dock doors along the east side with trucks/trailers
 T0351,other,built,high,0,big-box store with car park
 T0352,other,built,high,0,corporate office headquarters with garage
 T0353,warehouse,built,low,0,industrial/distribution complex by highway and rail; trailers on the south-east side
-T0354,warehouse,built,high,0,trailers lined at docks on both long sides; site polygon also covers wooded land to the west (planned footprint, nothing built)
+T0354,warehouse,built,high,0,trailers lined at docks on both long sides; site polygon also covers wooded land to the west (planned footprint; nothing built)
 T0355,other,built,high,0,senior-living/apartment complex
 T0356,other,built,high,0,shopping center
 T0357,other,built,high,0,shopping center
@@ -362,7 +362,7 @@ T0359,other,built,high,0,school building
 T0360,other,built,high,0,shopping center
 T0361,other,built,high,0,school building
 T0362,other,built,high,0,big-box retail with car park
-T0363,other,built,low,0,large box by a rail line with a big car park; likely retail/recreation, no dock court or DC tells
+T0363,other,built,low,0,large box by a rail line with a big car park; likely retail/recreation; no dock court or DC tells
 T0364,warehouse,built,high,0,two industrial buildings with trucks at dock doors
 T0365,warehouse,built,high,0,very large warehouse complex with a trailer yard
 T0366,other,built,low,0,older commercial/light-industrial buildings with car parks
@@ -415,3 +415,23 @@ T0412,other,built,high,0,big-box store with car park
 T0413,other,built,high,0,shopping center
 T0414,other,built,high,0,shopping center
 T0415,other,built,high,0,retail building with car park
+T0416,other,built,high,0,retail strip with car park
+T0417,other,built,high,0,apartment towers and garages
+T0418,other,built,high,0,school building
+T0419,other,built,high,0,school building
+T0420,other,built,high,0,school building
+T0421,other,built,high,0,two big-box stores with car park
+T0422,other,built,high,0,shopping center
+T0423,other,built,high,0,shopping center
+T0424,other,built,high,0,big-box store with car park
+T0425,other,built,high,0,apartment blocks
+T0426,other,built,high,0,hospital with helipad
+T0427,other,built,high,0,apartment block and big-box store
+T0428,other,built,high,0,school building with bus lot
+T0429,other,built,high,0,apartment buildings around courtyards
+T0430,other,built,low,0,large box beside a rail yard; no docks or DC tells visible (possibly rail maintenance)
+T0431,other,built,high,0,school building
+T0432,other,built,high,0,school campus buildings
+T0433,other,built,high,0,apartment/senior-living building
+T0434,other,built,high,0,school building with bus lot
+T0435,other,built,high,0,shopping center
