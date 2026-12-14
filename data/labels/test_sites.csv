@@ -279,3 +279,27 @@ T0276,other,built,high,0,school building
 T0277,other,built,high,0,shopping center
 T0278,other,built,high,0,parking garage at a rail station
 T0279,other,built,low,0,large flat roof beside a rail station; likely a parking garage
+T0280,other,built,high,0,apartment complex around a parking garage
+T0281,other,built,high,0,school with fields
+T0282,other,built,high,0,school building
+T0283,other,built,high,0,shopping center
+T0284,other,built,high,0,parking garage and townhouses
+T0285,other,built,high,0,shopping center
+T0286,other,built,high,0,retail strip
+T0287,warehouse,built,high,0,trailers at dock doors on two sides and a trailer yard
+T0288,other,built,high,0,retail strip with car park
+T0289,other,built,high,0,institutional/barracks buildings around a quad
+T0290,other,built,high,0,retail building with car park
+T0291,other,built,high,0,ball fields (footprint false positive)
+T0292,other,built,low,0,older brown-roof store/flex building beside a car park
+T0293,warehouse,built,high,0,dock doors with trailers and a trailer yard
+T0294,cant_tell,under_construction,low,0,cleared/graded pad beside a remaining store; final use unknown
+T0295,other,built,high,0,parking garage with office/hotel
+T0296,other,built,high,0,apartment/hotel buildings by a marina
+T0297,other,built,high,0,school building
+T0298,other,built,high,0,industrial plant with silos, stack and a row of cooling-tower cells; substation adjacent; not a DC layout
+T0299,warehouse,built,low,0,long box with trucks/trailers parked at the east end
+T0300,other,built,high,0,office building with glass atria
+T0301,other,built,high,0,large government/institutional building
+T0302,other,built,high,0,offices and parking garage
+T0303,other,built,high,0,school building
