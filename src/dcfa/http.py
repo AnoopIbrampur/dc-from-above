@@ -44,6 +44,7 @@ def fetch(
     method: str = "GET",
     json_body: object = None,
     form: dict | None = None,
+    files: dict[str, tuple[str, bytes]] | None = None,
     cache: bool = True,
     cache_dir: Path | None = None,
     timeout: float = 120,
@@ -51,13 +52,16 @@ def fetch(
 ) -> bytes:
     """Return the response body, from the disk cache when present."""
     cdir = cache_dir or CACHE_DIR
-    key = cache_key(method, url, {**(params or {}), **(form or {})}, json_body)
+    body = json_body
+    if files:
+        body = {k: hashlib.sha256(v[1]).hexdigest() for k, v in files.items()}
+    key = cache_key(method, url, {**(params or {}), **(form or {})}, body)
     path = cdir / key[:2] / key
     if cache and path.exists():
         return path.read_bytes()
     _throttle(urlsplit(url).netloc, interval)
     r = _session.request(
-        method, url, params=params, json=json_body, data=form, timeout=timeout
+        method, url, params=params, json=json_body, data=form, files=files, timeout=timeout
     )
     r.raise_for_status()
     if cache:
