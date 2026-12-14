@@ -18,21 +18,26 @@ _ORG_TOKENS = {
     "PROPERTIES", "PROPERTY", "REALTY", "DEVELOPMENT", "DATA", "CENTER", "CENTERS", "CAMPUS",
     "COUNTY", "AUTHORITY", "BOARD", "COMMONWEALTH", "UNIVERSITY", "ASSOCIATION", "BANK",
     "ENERGY", "POWER", "ELECTRIC", "TECHNOLOGIES", "SERVICES", "SYSTEMS", "INFRASTRUCTURE",
+    "CONDOMINIUM", "OWNERS", "ELEMENT",
 }
+# One-word company names seen in public records, checked by hand.
+KNOWN_COMPANIES = {"PROLOGIS"}
 # Family trusts / estates are usually a person's name in disguise.
 _PERSONAL_HINTS = re.compile(r"\b(ESTATE OF|FAMILY TRUST|LIVING TRUST|REVOCABLE|ET AL|ETUX|ET UX|TRUSTEE)\b")
 
 
-def is_organization(name: str | None) -> bool:
+def is_organization(name: object) -> bool:
     """True only when the string carries an organization marker and no personal hint."""
-    if not name or not name.strip():
+    if not isinstance(name, str) or not name.strip():
         return False
     up = name.upper()
     if _PERSONAL_HINTS.search(up):
         return False
+    if up.strip() in KNOWN_COMPANIES:
+        return True
     tokens = set(re.findall(r"[A-Z][A-Z.&]*", up))
     return bool(tokens & _ORG_TOKENS)
 
 
-def safe_owner(name: str | None) -> str:
+def safe_owner(name: object) -> str:
     return name.strip() if is_organization(name) else REDACTED

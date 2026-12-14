@@ -11,6 +11,8 @@ from dcfa.names import REDACTED, is_organization, safe_owner
         "QTS Investment Properties Ashburn, L.L.C.",
         "NORTHERN VIRGINIA ELECTRIC COOPERATIVE CO",
         "LOUDOUN COUNTY BOARD OF SUPERVISORS",
+        "PROLOGIS",
+        "CONDOMINIUM COMMON ELEMENT",
     ],
 )
 def test_organizations_pass(name):
@@ -28,6 +30,7 @@ def test_organizations_pass(name):
         "ESTATE OF JOHN DOE",
         "",
         None,
+        float("nan"),
     ],
 )
 def test_people_and_blanks_are_redacted(name):
