@@ -383,3 +383,19 @@ T0380,other,built,high,0,school building
 T0381,other,built,high,0,dark-roof big-box store with car park
 T0382,other,built,high,0,apartment complex around a parking garage
 T0383,other,built,low,0,large institutional/lab building beside a water tower; no DC tells visible
+T0384,other,built,low,0,office/lab complex in woods; a few small equipment units at the west end but no generator yard or cooling rows
+T0385,other,built,high,0,parking garages in an office park (large construction site to the south is outside this site)
+T0386,warehouse,built,high,0,industrial building with trailers at dock doors
+T0387,other,built,high,0,office buildings with car park
+T0388,warehouse,built,high,0,long warehouse with trucks at dock doors
+T0389,other,built,high,0,shopping center
+T0390,other,built,high,0,shopping center
+T0391,other,built,low,0,large flat-roof store/building by a rail line with a car park
+T0392,warehouse,built,low,0,industrial/storage buildings with roll-up docks and truck aprons
+T0393,warehouse,built,low,0,two large boxes with truck docks and trailers on the east side; very large employee car park
+T0394,other,built,high,0,school/institutional campus buildings
+T0395,warehouse,built,low,0,two industrial boxes in an industrial park; trucks at the east building
+T0396,other,built,high,0,empty field (Microsoft footprint false positive)
+T0397,other,built,high,0,shopping center with home-improvement store
+T0398,other,built,high,0,school building
+T0399,other,built,high,0,hospital/office campus with garages
