@@ -119,3 +119,35 @@ T0116,other,built,high,0,aircraft hangar/museum complex at the airport
 T0117,other,built,high,0,big-box retail with car park
 T0118,other,built,low,0,long narrow building in open land near the airport; few vehicles; purpose unclear
 T0119,other,built,high,0,retail building with car park
+T0120,other,built,high,0,big-box retail with car park
+T0121,other,built,high,0,office/flex buildings with car parks
+T0122,other,built,high,0,retail strip
+T0123,other,built,high,0,big-box retail/entertainment building
+T0124,other,built,high,0,school building
+T0125,other,built,high,0,apartment complex
+T0126,other,built,low,0,dark-roof flex/office building with surrounding car park; no truck court
+T0127,other,built,high,0,running track (footprint false positive)
+T0128,other,built,high,0,shopping center
+T0129,other,built,high,0,retail strip
+T0130,other,built,high,0,office tower
+T0131,other,built,high,0,big-box store with car park
+T0132,dc,built,high,3,four halls with rooftop cooling grids and generator rows; substation adjoining; construction yard
+T0133,other,built,high,0,apartment buildings
+T0134,warehouse,built,high,0,trailer yard and docks on the west side
+T0135,dc,under_construction,low,2,mixed 31-building site; large earthwork with a new windowless hall and a substation being built (DEQ VA-74332/74336); rest is office/flex
+T0136,other,built,high,0,shopping center
+T0137,warehouse,built,low,0,L-shaped flex building with trucks at docks; large earthwork inside the site to the northeast
+T0138,other,built,high,0,big-box store with car park
+T0139,other,built,high,0,office buildings
+T0140,other,built,high,0,office building with parking garage
+T0141,other,built,high,0,school building
+T0142,other,built,high,0,school building
+T0143,other,built,high,0,school building with track
+T0144,other,built,high,0,office buildings
+T0145,other,built,high,0,retail building with car park
+T0146,other,built,high,0,apartment block wrapped around a parking garage
+T0147,other,built,high,0,school building
+T0148,other,built,high,0,apartment block wrapped around a parking garage
+T0149,other,built,high,0,shopping center
+T0150,other,built,high,0,school building
+T0151,other,built,high,0,school building
