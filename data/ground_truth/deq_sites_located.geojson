@@ -1,0 +1,15 @@
+{
+"type": "FeatureCollection",
+"name": "deq_sites_located",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "site_id": "VA-52432", "id": "VA-52432#0", "locality": "Chesterfield Co.", "street": "1401 Meadowville Rd", "role": "outside", "tells_seen": 2.0, "note": "row of generator enclosures along a large building with no loading docks; construction continuing" }, "geometry": { "type": "Point", "coordinates": [ -77.325259396825999, 37.361745240613999 ] } },
+{ "type": "Feature", "properties": { "site_id": "VA-52820", "id": "VA-52820#0", "locality": "Mecklenburg Co.", "street": "960 Prison Road", "role": "outside", "tells_seen": 2.0, "note": "campus of long buildings with generator rows on both sides; no truck courts" }, "geometry": { "type": "Point", "coordinates": [ -78.365845821836004, 36.662029574058998 ] } },
+{ "type": "Feature", "properties": { "site_id": "VA-72367", "id": "VA-72367#0", "locality": "Loudoun Co.", "street": "22001 Loudoun County Parkway", "role": "train", "tells_seen": 3.0, "note": "dense rooftop cooling-unit grid; generator rows; no docks" }, "geometry": { "type": "Point", "coordinates": [ -77.471195213078005, 39.008127583715002 ] } },
+{ "type": "Feature", "properties": { "site_id": "VA-74063", "id": "VA-74063#5", "locality": "Loudoun Co.", "street": "22750 Pacific Boulevard", "role": "train", "tells_seen": 2.0, "note": "building with generator rows on one side and rooftop units" }, "geometry": { "type": "Point", "coordinates": [ -77.436593303473998, 38.985464381158003 ] } },
+{ "type": "Feature", "properties": { "site_id": "VA-74150", "id": "VA-74150#0", "locality": "Loudoun Co.", "street": "20945 Loudoun County Parkway", "role": "train", "tells_seen": 2.0, "note": "two long buildings with generator rows between them; no docks" }, "geometry": { "type": "Point", "coordinates": [ -77.448876838816005, 39.036488664672 ] } },
+{ "type": "Feature", "properties": { "site_id": "VA-74239", "id": "VA-74239#0", "locality": "Fairfax Co.", "street": "3940 Virginia Mallory Drive", "role": "test", "tells_seen": 3.0, "note": "rooftop cooling-unit grid; generator row; fuel tanks and equipment yard" }, "geometry": { "type": "Point", "coordinates": [ -77.451523903853996, 38.905231342039997 ] } },
+{ "type": "Feature", "properties": { "site_id": "VA-74241", "id": "VA-74241#0", "locality": "Prince William Co.", "street": "13760 University Blvd", "role": "test", "tells_seen": 2.0, "note": "DC with generator rows at the circle's east edge (borderline touch); a building under construction inside the circle" }, "geometry": { "type": "Point", "coordinates": [ -77.585810898814003, 38.801734083425998 ] } },
+{ "type": "Feature", "properties": { "site_id": "VA-74349", "id": "VA-74349#0", "locality": "Prince William Co.", "street": "13720 University Blvd", "role": "test", "tells_seen": 2.0, "note": "DC campus with generator rows and rooftop units touching circle" }, "geometry": { "type": "Point", "coordinates": [ -77.585220935723001, 38.800675459779001 ] } }
+]
+}
