@@ -1,7 +1,7 @@
-# Amendment 1 (DRAFT, not adopted): test-frame source
+# Amendment 1: test-frame source (evidence)
 
-Status: **proposed 2026-12-14, awaiting the project owner's approval.** Nothing here applies
-until it is copied into PREREGISTRATION.md under Amendments.
+Status: **adopted 2026-12-14** by the project owner, and copied into PREREGISTRATION.md
+under Amendments, which is the binding text. This file keeps the evidence.
 
 The amendment rests only on Loudoun (training-side) numbers and on layer metadata. No
 test-area site has been labeled. The 7 test-area DEQ points were viewed in Phase 1 for

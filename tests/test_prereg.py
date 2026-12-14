@@ -31,3 +31,9 @@ def test_split_fips_match_document():
     assert "Loudoun (51107)" in DOC
     for fips in sources.TEST_FIPS:
         assert f"({fips})" in DOC
+
+
+def test_amendment_1_constants_in_document():
+    assert f"**{prereg.SWEEP_CELLS}** cells of **{prereg.SWEEP_CELL_M:,} m**" in DOC
+    for status in prereg.PLANNED_STATUSES:
+        assert status in DOC

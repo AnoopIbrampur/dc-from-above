@@ -214,4 +214,38 @@ before test labeling starts.
 
 ## Amendments
 
-None yet.
+### Amendment 1 (adopted 2026-12-14, before any test-area site was labeled)
+
+**Reason:** the §3.4 check on Loudoun showed that the Microsoft footprints catch 1 of 84 data
+centers permitted since 2021, because their imagery ends in 2021. The evidence is in
+`data/derived/frame_coverage_loudoun.json`, and the draft with the full numbers is in
+`docs/AMENDMENT_1_EVIDENCE.md`. Only Loudoun numbers and layer metadata were used.
+
+**§3.1 is replaced.** The frame is the union of:
+
+1. county footprints of at least **10,000 m²** from Fairfax County (`Buildings`) and Prince
+   William County (`Built_Environment` layer 3);
+2. Microsoft footprints of at least 10,000 m², as before. These are the only source for
+   Manassas city, Manassas Park city and Fairfax city;
+3. planned buildings of at least 10,000 m² from Fairfax's `Buildings Planned and Buildings
+   Use GFA` layer with STATUS in Plan Approved, Start Construction, Framing Complete, Final
+   Inspection or Ready for Occupancy, plus Prince William footprints with StructureStatus =
+   Pending. This part cannot be validated on Loudoun, which has no equivalent layer;
+4. DEQ sites, unchanged (footprints of at least 2,500 m² within 150 m of a geocoded point).
+
+Footprints closer than 100 m are merged into sites, unchanged. Areas are computed in UTM 18N.
+
+**New §3.2a, the sweep:**
+- **Cells:** **40** cells of **1,000 m** are drawn at random (seed 20261214) from the
+  UTM-aligned 1 km grid. Only cells whose centre lies in the test area are eligible.
+- **Labeling:** every building and every graded or construction area that is at least about
+  100 m × 100 m and touches a cell is labeled on NAIP 2025 under §3.3, whether or not it is
+  in the frame.
+- **What it reports:** the frame's miss rate in the test area (the share of swept DC sites
+  not in the frame, with a 95% interval).
+- **Weighting:** swept DC sites that the frame missed join the test set as a separate stratum,
+  weighted by (eligible cells / 40).
+- **Constraint:** no model, baseline or satellite-index output is used to choose cells.
+
+**Known limit, reported with every timing result:** in Loudoun, no frame source catches data
+centers permitted in 2024–2025, so the newest sites are under-represented.

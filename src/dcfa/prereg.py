@@ -18,3 +18,9 @@ S2_START = "2017-01"
 DISCOVERY_TOP_K = 20
 RELABEL_FRACTION = 0.10
 RELABEL_GAP_DAYS = 7
+
+# Amendment 1 (2026-12-14)
+SWEEP_CELLS = 40
+SWEEP_CELL_M = 1_000
+PLANNED_STATUSES = ("Plan Approved", "Start Construction", "Framing Complete",
+                    "Final Inspection", "Ready for Occupancy")
