@@ -1,0 +1,72 @@
+"""Polite HTTP: generic User-Agent, per-host throttle, every response cached on disk.
+
+A cached response is returned without touching the network, so re-running a step never
+re-downloads. Errors are raised, never retried around: if a server blocks us, we stop.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import time
+from pathlib import Path
+from urllib.parse import urlencode, urlsplit
+
+import requests
+
+USER_AGENT = "dc-from-above/0.1 (research; https://github.com/AnoopIbrampur/dc-from-above)"
+CACHE_DIR = Path(__file__).resolve().parents[2] / "data" / "cache" / "http"
+MIN_INTERVAL_S = 1.0  # at most one request per second per host
+
+_last_hit: dict[str, float] = {}
+_session = requests.Session()
+_session.headers["User-Agent"] = USER_AGENT
+
+
+def cache_key(method: str, url: str, params: dict | None = None, body: object = None) -> str:
+    """Stable key for a request: same method, URL, params and body -> same key."""
+    p = urlencode(sorted((params or {}).items()), doseq=True)
+    b = json.dumps(body, sort_keys=True) if body is not None else ""
+    return hashlib.sha256(f"{method.upper()} {url}?{p}\n{b}".encode()).hexdigest()
+
+
+def _throttle(host: str, interval: float) -> None:
+    wait = _last_hit.get(host, 0.0) + interval - time.monotonic()
+    if wait > 0:
+        time.sleep(wait)
+    _last_hit[host] = time.monotonic()
+
+
+def fetch(
+    url: str,
+    params: dict | None = None,
+    *,
+    method: str = "GET",
+    json_body: object = None,
+    form: dict | None = None,
+    cache: bool = True,
+    cache_dir: Path | None = None,
+    timeout: float = 120,
+    interval: float = MIN_INTERVAL_S,
+) -> bytes:
+    """Return the response body, from the disk cache when present."""
+    cdir = cache_dir or CACHE_DIR
+    key = cache_key(method, url, {**(params or {}), **(form or {})}, json_body)
+    path = cdir / key[:2] / key
+    if cache and path.exists():
+        return path.read_bytes()
+    _throttle(urlsplit(url).netloc, interval)
+    r = _session.request(
+        method, url, params=params, json=json_body, data=form, timeout=timeout
+    )
+    r.raise_for_status()
+    if cache:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(".part")
+        tmp.write_bytes(r.content)
+        tmp.replace(path)
+    return r.content
+
+
+def fetch_json(url: str, params: dict | None = None, **kw) -> dict:
+    return json.loads(fetch(url, params, **kw))
