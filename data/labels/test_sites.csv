@@ -215,3 +215,19 @@ T0212,other,built,high,0,school building
 T0213,other,built,high,0,school building
 T0214,other,built,high,0,office/residential towers
 T0215,other,built,high,0,retail buildings with car parks
+T0216,other,built,high,0,office building with parking garage
+T0217,other,built,high,0,large store with car park
+T0218,other,built,high,0,stadium field and track (footprint false positive)
+T0219,other,built,high,0,apartment buildings around a parking garage
+T0220,other,built,high,0,school/institutional building
+T0221,other,built,high,0,shopping center
+T0222,other,built,high,0,shopping center
+T0223,other,built,high,0,airport terminal
+T0224,other,built,high,0,big-box retail with car park
+T0225,other,built,high,0,school building
+T0226,other,built,high,0,big-box store with car park
+T0227,other,built,high,0,two big-box stores with car parks
+T0228,other,built,low,0,mostly hidden by cloud in NAIP 2025; school fields and a painted court visible
+T0229,other,built,high,0,stadium (footprint false positive)
+T0230,other,built,high,0,school building
+T0231,other,built,high,0,apartment buildings
