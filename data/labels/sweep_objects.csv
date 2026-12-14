@@ -18,3 +18,22 @@ C299000_4297000,1,425,455,other,built,high,0,school building
 C303000_4317000,1,450,460,other,under_construction,high,0,housing subdivision under construction (house pads and a new street)
 C305000_4301000,1,370,575,other,built,low,0,municipal/utility complex about 90 x 100 m; no generator yard or cooling rows
 C305000_4301000,2,105,905,other,built,high,0,school building touching the cell corner
+C310000_4308000,1,210,670,other,built,high,0,rail-yard shop and storage buildings
+C312000_4293000,1,576,272,warehouse,built,high,0,long warehouse with trucks at docks
+C312000_4293000,2,654,286,warehouse,built,high,0,long warehouse with trucks at docks
+C312000_4293000,3,710,313,warehouse,built,high,0,warehouse with dock doors
+C312000_4293000,4,757,370,warehouse,built,low,0,dark-roof industrial building about 75 x 125 m
+C312000_4293000,5,571,516,warehouse,built,high,0,multi-tenant warehouse row with trucks at docks
+C312000_4293000,6,544,802,cant_tell,under_construction,low,0,large multi-storey concrete frame under construction; looks mixed-use but no tells either way
+C312000_4293000,7,511,683,other,built,high,0,parking garage in an office park
+C312000_4293000,8,795,835,other,built,high,0,retail strip with car park
+C312000_4299000,1,420,610,other,built,high,0,L-shaped retail building with car park
+C312000_4299000,2,330,800,other,built,high,0,dark-roof big-box store
+C314000_4301000,1,105,560,other,built,high,0,long apartment/hotel building crossing the west edge
+C314000_4301000,2,250,870,other,built,low,0,commercial building with rooftop parking touching the south edge
+C315000_4301000,1,430,160,other,built,high,0,retail building at the north edge
+C315000_4301000,2,820,240,other,built,high,0,office/apartment towers with garage
+C315000_4301000,3,935,550,other,built,high,0,office tower and garage touching the east edge
+C315000_4301000,4,920,720,other,built,high,0,dark-roof commercial building touching the east edge
+C315000_4301000,5,800,60,other,built,high,0,shopping center touching the north edge
+C316000_4295000,1,410,410,other,built,high,0,school with track

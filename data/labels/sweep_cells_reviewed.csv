@@ -31,3 +31,9 @@ C304000_4305000,0,housing along the interstate; small commercial buildings only
 C304000_4318000,0,large estates, park and the Potomac falls
 C305000_4301000,2,housing; a utility/municipal complex; a school touching the SW corner
 C309000_4295000,0,dense housing; one school under the size bar
+C310000_4308000,1,housing, interstate and a rail yard with shop buildings
+C312000_4293000,8,Springfield industrial park and office park; five warehouses over the size bar (smaller flex units skipped); one large construction site
+C312000_4299000,2,housing, golf course and a commercial strip; two retail buildings over the size bar
+C314000_4301000,2,apartments and housing; two buildings touching the edges
+C315000_4301000,5,housing with Baileys Crossroads towers and retail along the east and north edges
+C316000_4295000,1,housing and a school; a small substation at the south edge (under the size bar)
