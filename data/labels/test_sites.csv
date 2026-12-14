@@ -351,3 +351,19 @@ T0348,other,built,high,0,office building
 T0349,other,built,high,0,retail strip with car park
 T0350,warehouse,built,high,0,dock doors along the east side with trucks/trailers in an industrial park
 T0351,other,built,high,0,big-box store with car park
+T0352,other,built,high,0,corporate office headquarters with garage
+T0353,warehouse,built,low,0,industrial/distribution complex by highway and rail; trailers on the south-east side
+T0354,warehouse,built,high,0,trailers lined at docks on both long sides; site polygon also covers wooded land to the west (planned footprint, nothing built)
+T0355,other,built,high,0,senior-living/apartment complex
+T0356,other,built,high,0,shopping center
+T0357,other,built,high,0,shopping center
+T0358,other,built,high,0,school building
+T0359,other,built,high,0,school building
+T0360,other,built,high,0,shopping center
+T0361,other,built,high,0,school building
+T0362,other,built,high,0,big-box retail with car park
+T0363,other,built,low,0,large box by a rail line with a big car park; likely retail/recreation, no dock court or DC tells
+T0364,warehouse,built,high,0,two industrial buildings with trucks at dock doors
+T0365,warehouse,built,high,0,very large warehouse complex with a trailer yard
+T0366,other,built,low,0,older commercial/light-industrial buildings with car parks
+T0367,warehouse,built,high,0,industrial-park buildings with dock doors and truck courts
