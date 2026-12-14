@@ -1,0 +1,71 @@
+{
+  "frame_rule": "ms-buildings footprint >= 10000 m2",
+  "parcels BUILT": [
+    61,
+    103
+  ],
+  "parcels BUILT/UNDER CONSTRUCTION": [
+    4,
+    7
+  ],
+  "parcels UNDER CONSTRUCTION": [
+    2,
+    29
+  ],
+  "structures BP < 2021": [
+    94,
+    133
+  ],
+  "structures BP >= 2021": [
+    1,
+    84
+  ],
+  "structures BP unknown": [
+    6,
+    6
+  ],
+  "structures BP 2015": [
+    7,
+    7
+  ],
+  "structures BP 2016": [
+    6,
+    6
+  ],
+  "structures BP 2017": [
+    11,
+    12
+  ],
+  "structures BP 2018": [
+    17,
+    21
+  ],
+  "structures BP 2019": [
+    8,
+    16
+  ],
+  "structures BP 2020": [
+    12,
+    22
+  ],
+  "structures BP 2021": [
+    0,
+    13
+  ],
+  "structures BP 2022": [
+    0,
+    21
+  ],
+  "structures BP 2023": [
+    0,
+    18
+  ],
+  "structures BP 2024": [
+    0,
+    14
+  ],
+  "structures BP 2025": [
+    1,
+    18
+  ]
+}
