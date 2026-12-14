@@ -31,3 +31,59 @@ T0028,dc,built,high,2,two long halls with a central yard of identical generator 
 T0029,warehouse,built,high,0,trailers at dock doors along one side
 T0030,warehouse,built,high,0,trailer parking and docks along the south side; rooftop panels
 T0031,warehouse,built,high,0,long building with docks on both sides
+T0032,warehouse,built,high,0,two buildings around a truck court with trucks at docks
+T0033,warehouse,built,high,0,trailers at docks on the southeast side; neighbours a DC outside the site
+T0034,warehouse,built,high,0,three long buildings with dock doors and truck courts
+T0035,dc,built,high,2,mixed site; western halls show dense rooftop unit grids and enclosure rows between halls; eastern buildings plain
+T0036,warehouse,built,high,0,trailers lined up at west-side docks
+T0037,dc,built,low,2,yard of generator/transformer equipment beside the building and few docks; roof plain
+T0038,warehouse,built,high,0,campus of long buildings with trailers at docks
+T0039,warehouse,built,high,0,dark-roof building with trailers at docks
+T0040,other,built,high,0,shopping center
+T0041,dc,built,low,2,plain-roof hall with no docks and a row of identical enclosures beside it; part of a larger equipment-heavy campus
+T0042,dc,built,high,2,two halls with rows of generator enclosures between them and rooftop units; no truck court
+T0043,warehouse,built,high,0,flex/warehouse buildings with dock doors and trucks
+T0044,other,built,low,0,light-industrial buildings and equipment yard
+T0045,warehouse,built,high,0,trailers at dock doors and a trailer yard
+T0046,other,built,low,1,older building with rooftop equipment surrounded by a large car park (office or plant)
+T0047,other,built,high,0,shopping center
+T0048,other,built,high,0,big-box retail with car park
+T0049,other,built,high,0,office/institutional campus building
+T0050,dc,built,high,3,four halls with generator rows between them; substation at the corner; no truck courts
+T0051,dc,built,high,2,two halls with a central yard of cooling/generator equipment; no docks
+T0052,dc,built,high,2,generator enclosures along both long sides; no docks; graded pad to the south
+T0053,other,built,high,0,shopping center
+T0054,dc,built,high,3,rooftop cooling-unit grid and rows of generator enclosures along the side; no docks
+T0055,other,built,high,0,big-box retail with car park
+T0056,dc,built,high,3,two halls with dense rooftop cooling grids and generator rows along the sides; no docks
+T0057,other,built,high,0,retail strip
+T0058,dc,built,low,2,row of identical enclosures on the north side and no loading docks; water tank; could be a plant
+T0059,other,built,high,0,school campus with fields
+T0060,other,built,low,1,large dark-roof complex with much rooftop equipment beside a pond; office/institutional more likely
+T0061,other,built,high,0,shopping center
+T0062,dc,built,high,3,part of a campus of halls with rooftop units and long generator rows; no docks
+T0063,other,built,low,0,footprint now covers a car park and landscaping beside a DC building (stale footprint)
+T0064,warehouse,built,high,0,dark-roof building with trailers at docks
+T0065,warehouse,built,high,0,trailers at dock doors along the south side
+T0066,other,built,high,0,shopping mall
+T0067,other,built,low,0,office/R&D campus of mixed mid-size buildings
+T0068,dc,built,high,2,dense rooftop cooling-unit grid over a windowless hall; no docks
+T0069,dc,built,high,2,mixed site; southeast hall has a rooftop cooling-unit grid and a generator row; northwest is a dark-roof warehouse
+T0070,other,built,high,0,school building
+T0071,other,built,low,0,long retail/flex building with car parks on both sides
+T0072,other,built,high,0,retail strip with car park
+T0073,dc,built,high,2,windowless box with large rooftop cooling-unit arrays; no docks; cleared pad beside it
+T0074,other,built,high,0,ball fields (footprint false positive)
+T0075,other,built,high,0,sports field (footprint false positive)
+T0076,other,built,high,0,sports field (footprint false positive)
+T0077,other,built,high,0,hospital complex
+T0078,other,built,high,0,school building
+T0079,other,built,high,0,hospital/institutional campus
+T0080,other,built,low,0,large dark-roof building with a big car park (office or plant)
+T0081,other,built,high,0,school campus with stadium
+T0082,other,built,high,0,retail strip
+T0083,other,built,high,0,school with fields
+T0084,warehouse,built,high,0,trailers at dock doors on the south side
+T0085,other,built,high,0,office buildings
+T0086,other,built,low,1,windowless plain box with no docks but no other tell; possible new DC shell
+T0087,other,built,high,0,ball field (footprint false positive)
