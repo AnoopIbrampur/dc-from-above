@@ -5,6 +5,7 @@ from pathlib import Path
 from dcfa import prereg, sources
 
 DOC = (Path(__file__).resolve().parents[1] / "docs" / "PREREGISTRATION.md").read_text()
+FLAT = " ".join(DOC.split())
 
 
 def _fmt(n):
@@ -36,4 +37,4 @@ def test_split_fips_match_document():
 def test_amendment_1_constants_in_document():
     assert f"**{prereg.SWEEP_CELLS}** cells of **{prereg.SWEEP_CELL_M:,} m**" in DOC
     for status in prereg.PLANNED_STATUSES:
-        assert status in DOC
+        assert status in FLAT
