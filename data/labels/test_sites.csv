@@ -399,3 +399,19 @@ T0396,other,built,high,0,empty field (Microsoft footprint false positive)
 T0397,other,built,high,0,shopping center with home-improvement store
 T0398,other,built,high,0,school building
 T0399,other,built,high,0,hospital/office campus with garages
+T0400,other,built,low,0,isolated flat-roof facility in woods; no generator yard or cooling rows clearly visible
+T0401,other,built,high,0,school building
+T0402,warehouse,built,high,0,large industrial building with trailers at docks on the west and south
+T0403,other,built,high,0,government/office campus with garages and huge car parks
+T0404,other,built,high,0,office/institutional building
+T0405,other,built,high,0,mall anchor store
+T0406,other,built,high,0,big-box retail with car park
+T0407,other,built,high,0,office building beside a vacant meadow
+T0408,other,built,high,0,shopping center with parking garage
+T0409,other,built,high,0,school building with bus lot
+T0410,other,built,high,0,big-box store with car park
+T0411,other,built,high,0,school building
+T0412,other,built,high,0,big-box store with car park
+T0413,other,built,high,0,shopping center
+T0414,other,built,high,0,shopping center
+T0415,other,built,high,0,retail building with car park
