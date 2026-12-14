@@ -68,5 +68,12 @@ def fetch(
     return r.content
 
 
+def probe(url: str, n_bytes: int = 1024, timeout: float = 60) -> int:
+    """Ranged GET of the first n_bytes (no cache). Returns the HTTP status (206 = works)."""
+    _throttle(urlsplit(url).netloc, MIN_INTERVAL_S)
+    r = _session.get(url, headers={"Range": f"bytes=0-{n_bytes - 1}"}, timeout=timeout)
+    return r.status_code
+
+
 def fetch_json(url: str, params: dict | None = None, **kw) -> dict:
     return json.loads(fetch(url, params, **kw))
