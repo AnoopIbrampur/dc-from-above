@@ -231,3 +231,19 @@ T0228,other,built,low,0,mostly hidden by cloud in NAIP 2025; school fields and a
 T0229,other,built,high,0,stadium (footprint false positive)
 T0230,other,built,high,0,school building
 T0231,other,built,high,0,apartment buildings
+T0232,other,built,high,0,ball field (footprint false positive)
+T0233,other,built,high,0,hospital/institutional campus with parking garage
+T0234,other,built,high,0,school building
+T0235,cant_tell,under_construction,low,0,half hidden by cloud; an older building beside fresh earthwork
+T0236,other,built,high,0,school with stadium
+T0237,other,built,high,0,stadium (footprint false positive)
+T0238,other,built,high,0,university/institutional buildings
+T0239,other,built,high,0,shopping center
+T0240,other,built,high,0,school with stadium
+T0241,other,built,high,0,shopping center
+T0242,other,built,high,0,big-box retail with car park
+T0243,other,built,low,0,mostly under haze/cloud; appears to be a parking garage
+T0244,other,built,high,0,church/institutional building
+T0245,other,built,high,0,school building
+T0246,other,built,high,0,big-box stores with car parks
+T0247,other,built,high,0,big-box store with car park
