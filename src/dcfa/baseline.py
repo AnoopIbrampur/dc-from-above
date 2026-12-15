@@ -162,9 +162,12 @@ def _sha(path) -> str:
 def main() -> None:
     sites = load_sites()
     series = s2_series.load(TRAIN_TAG)
-    months = sorted(series.month.unique())
+    # month axis from the month files: a month with no scene under the cloud cap has a file
+    # but no rows, and is filled like any month with no clear pixel (§5.1)
+    months = sorted(f.stem for f in (s2_series.OUT_ROOT / TRAIN_TAG).glob("*.parquet"))
     expect = pd.period_range(months[0], months[-1], freq="M").strftime("%Y-%m").tolist()
-    assert months == expect and months[0] == prereg.S2_START, "month series has gaps"
+    assert months == expect and months[0] == prereg.S2_START, "month files have gaps"
+    empty = [m for m in months if m not in set(series.month)]
     missing = set(sites.site_id) - set(series.site_id)
     assert not missing, f"sites with no series: {sorted(missing)}"
 
@@ -198,7 +201,7 @@ def main() -> None:
     out = {
         "thresholds": {"t1_ndvi": float(t1), "t2_bsi": float(t2), "t3_brightness": float(t3)},
         "n_sites": len(ids), "n_dc": int(y.sum()), "months": [months[0], months[-1]],
-        "series_tag": TRAIN_TAG,
+        "series_tag": TRAIN_TAG, "months_with_no_scene": empty,
         "n_grid_points": len(r["points"]),
         "n_tied_at_best": int(np.sum(np.isclose(r["scores"], r["scores"][r["chosen"]]))),
         "all_sites_in_sample": prf(pred),
