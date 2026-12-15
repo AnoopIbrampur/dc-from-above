@@ -85,3 +85,21 @@ def test_amendment2_negatives_match_the_draw():
         assert None not in r and len(r) == len(HEADER), r
         assert r["label"] in LABELS and r["status"] in STATUSES
         assert r["confidence"] in CONFIDENCE
+
+
+def test_train_tells_cover_training_sites():
+    import csv
+
+    import geopandas as gpd
+
+    from dcfa import tells
+
+    with open(tells.LABELS, newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert rows and list(rows[0]) == ["site_id", *tells.TELLS, "note"]
+    for r in rows:
+        assert all(r[t] in ("0", "1") for t in tells.TELLS), r
+        assert None not in r, f"extra field (comma in note?) in {r['site_id']}"
+    sites = gpd.read_file(tells.LABELS.parents[2] / "data" / "train" / "train_sites.geojson")
+    keep = set(sites.site_id[sites.label != "cant_tell"])
+    assert {r["site_id"] for r in rows} == keep

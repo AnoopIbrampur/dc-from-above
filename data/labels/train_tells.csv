@@ -1,0 +1,169 @@
+site_id,cooling_rows,generator_yard,substation,docks,note
+R0001,0,0,0,0,school
+R0003,0,0,0,0,school
+R0004,0,0,0,0,school
+R0006,0,0,0,0,school
+R0007,0,0,0,0,school
+R0008,0,0,0,0,school with rooftop solar
+R0009,0,0,0,0,hospital
+R0010,1,1,0,0,equipment rows along both long sides
+R0011,1,1,0,0,rooftop units; enclosure rows along side
+R0012,0,0,0,1,big-box store; trailers at side loading bays
+R0013,0,1,0,0,long hall; generator enclosures in bays along both sides
+R0014,0,1,0,0,two long halls; generator enclosures in bays along both sides
+R0015,1,1,0,0,enclosure rows on both long sides; tanks; substation beyond perimeter road
+R0016,0,0,0,0,school
+R0017,0,0,0,0,school
+R0018,0,0,0,0,school
+R0019,1,1,0,0,rooftop unit rows; enclosure rows along both sides
+R0020,0,0,0,0,school
+R0021,0,1,0,0,dark-roof building; row of identical enclosures beside it
+R0022,0,0,0,1,dock doors and trailer parking on one long side
+R0023,0,0,0,0,hospital/medical complex
+R0024,0,0,0,0,school
+R0025,0,0,0,0,school
+R0026,0,0,0,0,correctional facility
+R0027,1,1,0,0,fan-unit rows and generator enclosures attached on two sides
+R0028,0,0,0,0,school
+R0029,0,0,0,0,mixed-use retail block
+R0030,1,1,0,0,generator enclosure rows and tanks on one side; fan units on another
+R0031,1,1,0,0,enclosure rows on both long sides; equipment gallery
+R0032,0,0,0,1,big-box store; loading area at rear corner
+R0033,0,0,0,0,outlet retail strip
+R0034,0,0,0,0,water treatment plant buildings and basins
+R0038,0,0,0,0,school/community building
+R0039,1,1,1,0,cooling and generator rows; substation in same compound
+R0040,0,0,0,0,school
+R0041,0,0,0,1,big-box store with garden center; loading area at rear
+R0042,0,0,0,1,big-box store; loading bays on one side
+R0044,1,1,0,0,rooftop units; enclosure rows between buildings; substation beyond perimeter road
+R0045,0,0,0,1,big-box store; trailers at rear loading
+R0048,0,0,0,0,town-center retail and parking garage
+R0050,0,0,0,0,school
+R0051,0,0,0,0,school
+R0052,0,0,0,0,retail strip
+R0053,1,1,0,0,rooftop unit rows; enclosure banks; substation beyond perimeter road
+R0054,0,0,0,0,school
+R0055,0,0,0,0,school
+R0056,0,0,0,0,school
+R0057,1,1,0,0,three halls; rooftop units; enclosure rows in yards between
+R0058,0,0,0,1,two warehouses sharing a central truck court
+R0059,1,1,0,0,rooftop unit grid; enclosure gallery along one side
+R0062,0,0,0,1,three warehouses; dock doors and truck courts
+R0063,0,0,0,0,school
+R0064,1,1,0,0,merged cluster; halls with rooftop unit grids and equipment rows
+R0065,1,1,0,0,rooftop unit rows; dense equipment yard alongside
+R0066,0,0,0,1,trailers at docks
+R0068,1,1,0,0,generator rows between buildings; rooftop units; substation across road
+R0069,0,0,0,0,office
+R0070,0,0,0,1,warehouse; trailers at dock doors
+R0071,0,0,0,0,hospital
+R0072,1,1,0,0,enclosure row along one side; rooftop unit rows; tanks
+R0073,1,1,0,0,roof unit grids and side generator rows; substation across road
+R0074,0,0,0,0,hotel
+R0075,0,0,0,0,senior-living complex
+R0076,0,0,0,0,retail/office strip
+R0077,1,1,0,0,mixed campus; several halls with rooftop unit grids and equipment rows
+R0078,0,0,0,0,school
+R0079,1,1,0,0,long building; dense equipment yard rows along one side
+R0080,1,1,0,0,three-hall campus; rooftop units; enclosure rows
+R0081,0,0,0,0,rail-yard maintenance buildings
+R0083,1,1,0,0,dense rooftop units; enclosure rows; substation beyond perimeter drive
+R0085,1,1,0,0,very large merged cluster; many halls with rooftop unit grids and equipment rows
+R0086,1,1,0,0,rooftop unit rows; generator enclosure gantry being fitted along one side
+R0087,0,0,0,0,metro station and parking garage
+R0089,1,1,1,0,rooftop unit grid; generator rows; substation adjacent with no road between
+R0090,0,0,0,0,construction; grey pad possibly early substation; not counted
+R0091,1,1,0,0,two halls with rooftop units and enclosure rows; substation across road
+R0094,0,0,0,1,merged cluster of warehouses with dock doors; apartments between
+R0095,1,1,0,1,merged site; north hall has rooftop units and enclosure row; south warehouse has docks and trailers
+R0096,1,1,0,0,merged cluster; several halls with rooftop units and equipment rows; offices too
+R0097,0,0,0,0,apartment block with garage and pool
+R0098,1,1,0,0,rooftop unit grid; enclosure row along one side; tanks
+R0099,1,1,0,0,three halls; rooftop unit rows; enclosure rows in yards; tanks
+R0100,1,1,0,0,fan-unit row on roof edge; generator enclosure row alongside
+R0101,1,1,0,0,dense rooftop unit rows; enclosure banks along one side
+R0102,1,1,0,0,long hall; rooftop unit rows; equipment row along one side
+R0103,0,0,0,0,graded land under construction
+R0104,1,0,0,0,courtyard grid of identical units; older dark-roof building
+R0105,0,0,0,1,process plant with tanks and silos; trailers at dock doors
+R0106,0,0,0,0,office towers and parking garage
+R0107,0,0,0,0,office building
+R0108,1,0,0,0,large grey-roof building; row of identical fan units along one side; water tank
+R0109,1,1,0,0,two halls with rooftop unit grids; enclosure rows in the shared yard
+R0110,1,1,0,0,central yard of identical units between two halls; tanks
+R0112,1,1,0,0,three-building campus; rooftop units; enclosure rows
+R0113,1,1,0,0,rows of enclosures along sides; substation across road
+R0116,0,0,0,0,office complex
+R0117,1,1,0,0,equipment rows along one long side
+R0118,1,1,0,0,enclosure rows along one side; rooftop unit row
+R0119,1,1,0,0,rooftop unit rows; equipment gallery along one long side
+R0120,1,1,0,0,dense equipment banks on all sides; rooftop galleries
+R0121,1,1,0,0,central yard of identical units; generator rows
+R0122,1,1,0,0,rooftop unit grid; enclosures along sides
+R0123,1,1,0,0,three halls with rooftop units and equipment galleries
+R0124,0,0,0,1,two big-box stores; loading at rear
+R0125,0,0,0,1,inner loading court with trucks at doors
+R0126,0,0,0,1,big-box store; loading along rear side
+R0127,0,0,0,0,shopping mall
+R0128,0,0,0,0,retail strip
+R0129,1,1,0,0,enclosure row along one side; rooftop units
+R0130,1,1,0,0,two buildings with enclosure rows and rooftop units
+R0131,1,1,0,0,dense equipment rows along one long side
+R0132,0,0,0,0,retail strip
+R0133,0,0,0,1,big-box store; truck bays at one end
+R0135,0,0,0,0,retail strip
+R0137,0,0,0,0,school
+R0138,0,0,0,0,school
+R0139,0,0,0,0,apartment complex
+RN109450,0,0,0,0,older industrial/office building
+RN117669,0,0,0,0,flex building
+RN118171,0,0,0,1,warehouse; truck court on far side
+RN131709,0,0,0,1,new box building; paved apron with trailers on one side
+RN132499,0,0,0,0,flex building
+RN13975,0,0,0,1,industrial building; containers and trucks in yard
+RN18474,0,0,0,1,warehouse; dock doors and trailers on one side
+RN34661,0,0,0,0,office/flex
+RN36444,0,0,0,0,small office/flex
+RN51241,0,0,0,0,small building with a dome/tank
+RN54816,0,0,0,1,flex/warehouse with box trucks at rear doors
+RN54842,0,0,0,1,flex/warehouse with box trucks at rear doors
+RN55958,0,0,0,0,small office
+RN63278,0,0,0,1,flex/warehouse; box trucks and trailers at rear
+RN66027,0,0,0,0,small office/flex
+RN66041,0,0,0,1,flex building; box trucks at rear doors
+RN66615,0,0,0,0,hotel/office
+RN69138,0,0,0,1,small truck/loading area at rear
+RN69151,0,0,0,1,warehouse; trailers at dock doors
+RN69153,0,0,0,1,warehouse; dock doors and trailers
+RN69209,0,0,0,0,flex building; outdoor storage yard behind
+RN72565,0,0,0,1,dark-roof warehouse; truck court with trailers
+RN78465,0,0,0,1,dock doors and trailers on both long sides
+RN78471,0,0,0,1,warehouse; trailers at dock doors
+RN86210,0,0,0,0,office beside airport hangars
+RN97238,0,0,0,1,warehouse; dock doors on one side
+RN97362,0,0,0,0,small industrial building in a vehicle yard
+RN98229,0,0,0,1,industrial building; loading apron with trucks and trailers
+RP0018,1,1,0,0,rooftop unit rows; equipment rows along one side
+RP0078,1,1,0,0,two new halls with rooftop units; generator yard by the pond
+RP0085,1,1,0,0,late-stage build; rooftop unit rows; enclosure row along one side
+RP0090,1,0,0,0,new hall with rooftop unit grid; surroundings under construction
+RP0093,0,0,0,0,multi-storey frame under construction
+RP0094,0,0,0,0,steel frame under construction
+RP0104,0,0,0,0,construction pad; one shell building
+RP0105,0,0,0,0,frame under construction
+RP0106,0,0,0,0,slab under construction
+RP0107,0,0,0,0,building under construction
+RP0108,0,0,0,0,slab under construction beside a finished hall
+RP0109,0,0,0,0,building under construction in graded site; substation outside
+RP0117,0,0,0,0,slab and footings under construction
+RP0118,0,0,0,0,steel frame under construction
+RP0122,0,0,1,0,graded site; substation inside the outline; slab under construction
+RP0124,0,0,0,0,woods and graded land under construction
+RP0125,0,0,0,0,graded land under construction
+RP0126,0,0,0,0,slab and walls under construction
+RP0130,0,0,1,0,construction pad; substation in same graded compound to the north (no road between)
+RP0135,0,0,0,0,graded land under construction
+RP0136,0,0,0,0,graded parcels beside a finished hall; substation outside
+RP0137,0,0,0,0,graded land under construction
+RP0147,0,0,0,0,wooded strip and pond beside a construction site
