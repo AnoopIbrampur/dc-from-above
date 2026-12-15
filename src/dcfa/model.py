@@ -207,7 +207,8 @@ def embed_train() -> None:
     picks = [model_chip(s) for s in sites.site_id]
     emb = embed([p for p, _ in picks])
     DERIVED.mkdir(parents=True, exist_ok=True)
-    np.savez(EMB_TRAIN, site_id=np.array(sites.site_id), year=np.array([y for _, y in picks]),
+    np.savez(EMB_TRAIN, site_id=np.array(sites.site_id, dtype=str),
+             year=np.array([y for _, y in picks]),
              emb=emb)
     print(emb.shape, "fallback years:", sum(y != MODEL_YEAR for _, y in picks))
 
