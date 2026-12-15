@@ -1,0 +1,41 @@
+{
+  "thresholds": {
+    "t1_ndvi": 0.4,
+    "t2_bsi": 0.1,
+    "t3_brightness": 0.1
+  },
+  "n_sites": 168,
+  "n_dc": 79,
+  "months": [
+    "2017-01",
+    "2026-11"
+  ],
+  "series_tag": "train_v2",
+  "months_with_no_scene": [
+    "2017-02",
+    "2017-03"
+  ],
+  "n_grid_points": 343,
+  "n_tied_at_best": 3,
+  "all_sites_in_sample": {
+    "f1": 0.731,
+    "precision": 0.6102,
+    "recall": 0.9114,
+    "tp": 72,
+    "fp": 46,
+    "fn": 7
+  },
+  "out_of_fold": {
+    "f1": 0.6845,
+    "precision": 0.5926,
+    "recall": 0.8101,
+    "tp": 64,
+    "fp": 44,
+    "fn": 15
+  },
+  "hashes": {
+    "cv_grid.csv": "35fc2f77bc8877fe27e995f550aa8f04f20c313d32027b1bfeecf2bd772252a5",
+    "folds.csv": "ef9d5619be3c84ce5a5074526b6be4b89cc36956edac04e3f5caaa106da1dff0",
+    "train_predictions.csv": "956cf6a2d6dba1343459762c49830747c05239c42ca3768aa85176185586a1d0"
+  }
+}
