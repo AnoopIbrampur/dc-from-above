@@ -6,7 +6,57 @@
   },
   "n_sites": 168,
   "n_dc": 79,
-  "out_of_fold": {
+  "nested_out_of_fold": {
+    "f1": 0.8642,
+    "precision": 0.8434,
+    "recall": 0.8861,
+    "tp": 70,
+    "fp": 13,
+    "fn": 9
+  },
+  "nested_folds": [
+    {
+      "fold": 0,
+      "variant": "V3",
+      "C": 0.1,
+      "threshold": 0.3,
+      "inner_f1": 0.8496,
+      "held_out_f1": 0.8364
+    },
+    {
+      "fold": 1,
+      "variant": "V3",
+      "C": 0.01,
+      "threshold": 0.45,
+      "inner_f1": 0.8511,
+      "held_out_f1": 1.0
+    },
+    {
+      "fold": 2,
+      "variant": "V3",
+      "C": 0.01,
+      "threshold": 0.55,
+      "inner_f1": 0.844,
+      "held_out_f1": 0.8679
+    },
+    {
+      "fold": 3,
+      "variant": "V3",
+      "C": 0.01,
+      "threshold": 0.4,
+      "inner_f1": 0.8667,
+      "held_out_f1": 0.7143
+    },
+    {
+      "fold": 4,
+      "variant": "V3",
+      "C": 0.01,
+      "threshold": 0.65,
+      "inner_f1": 0.8421,
+      "held_out_f1": 0.875
+    }
+  ],
+  "out_of_fold_selected_on_same_folds": {
     "f1": 0.8712,
     "precision": 0.8452,
     "recall": 0.8987,
@@ -117,7 +167,11 @@
     "centre": "site representative point (UTM 18N)",
     "normalize": "RGB / 255",
     "feature": "mean of last Swin stage",
-    "s2": "yearly medians 2017-2026 of ndvi, bsi, ndbi, bright"
+    "s2": "yearly medians 2017-2026 of ndvi, bsi, ndbi, bright",
+    "s2_window": [
+      "2017-01",
+      "2026-11"
+    ]
   },
   "backbone": {
     "weights": "aerial_swinb_si.pth",
@@ -132,7 +186,7 @@
   "seed": 20261214,
   "hashes": {
     "cv_grid.csv": "b5ce261264421586fa13c0a5df807e91aeb38a0b16272bf338682e43c48aef9d",
-    "train_predictions.csv": "91e834ba0f23639d6c9e8eed9432be7c251284534828e1ae8e5432b0bd3f9965",
+    "train_predictions.csv": "ea5c391fe6602921a269baba490e2c823ff571ced6aa7127151a053286dd4d61",
     "head.pkl": "09ee46bacc3089863a2611a8657b5c8f38afe4bad1004686dbee9a44fc2d6041",
     "embeddings_train.npz": "19e6d7190372fbd3387aadbb6b58d6b8b45bffa3e0d36acdeeecbe13004d7721"
   }
