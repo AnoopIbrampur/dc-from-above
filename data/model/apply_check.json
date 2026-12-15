@@ -1,0 +1,6 @@
+{
+  "max_abs_embedding_diff": 0.0,
+  "max_abs_proba_diff": 0.0,
+  "pred_dc_mismatches": 0,
+  "baseline_reapplied_mismatches": 0
+}
