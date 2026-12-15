@@ -1,8 +1,7 @@
-# Amendment 3 (DRAFT, not adopted): the Phase 3 model made concrete
+# Amendment 3 draft (ADOPTED 2026-12-15, see PREREGISTRATION.md): the Phase 3 model made concrete
 
-**Status:** draft. Nothing in it has been adopted. No model has been trained, no embedding
-has been computed, and torch is not installed. Once adopted, it is appended to
-`docs/PREREGISTRATION.md` with its adoption date.
+**Status:** adopted by the user on 2026-12-15. The binding text is Amendment 3 in
+`docs/PREREGISTRATION.md`; this file is kept as drafted, for the record.
 
 ## Reason
 
