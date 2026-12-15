@@ -126,7 +126,8 @@ def build() -> gpd.GeoDataFrame:
     sites.loc[take, "geom"] = "footprints_neg_v2"
 
     out = pd.concat([sites[sites.label != ""], lone_sites, small], ignore_index=True)
-    out = gpd.GeoDataFrame(out, crs=geo.UTM).to_crs(geo.WGS84)
+    # every site, fallback footprints included, must lie in the train role (not the buffer)
+    out = _train_only(gpd.GeoDataFrame(out, crs=geo.UTM)).to_crs(geo.WGS84)
     out = out[["site_id", "label", "status", "geom", "n_features", "sources", "max_area_m2",
                "geometry"]]
     OUT.parent.mkdir(parents=True, exist_ok=True)
