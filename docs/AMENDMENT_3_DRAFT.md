@@ -42,8 +42,15 @@ amendment fixes them, using Loudoun only, before any model output exists.
 - **Size:** a fixed 512 m × 512 m ground box, resampled to **1.0 m/px** (512 × 512 px). That
   is inside Satlas's 0.5–2 m range, and it is the same for every year, whatever each year's
   native resolution.
-- **Years:** 2018, 2021, 2023 and 2025 (availability on the training sites:
-  *table to be filled from the STAC check*).
+- **Years:** 2018, 2021, 2023 and 2025. A Planetary Computer STAC check (2026-12-14) found
+  all four on all 168 training sites:
+
+  | Year | Native resolution | Training sites covered |
+  |---|---|---|
+  | 2018 | 0.6 m | 168 / 168 |
+  | 2021 | 0.6 m | 168 / 168 |
+  | 2023 | 0.3 m and 0.6 m tiles | 168 / 168 |
+  | 2025 | 0.3 m | 168 / 168 |
 - **What the classifier uses:** only the **2025** chip.
   - Other years are rendered and kept for the record.
   - They are not classifier input, because four 1,024-d embeddings per site is far too many
