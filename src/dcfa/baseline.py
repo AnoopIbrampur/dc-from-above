@@ -6,7 +6,7 @@ Fixed form, three thresholds:
 - predict DC if both are found, otherwise "other". It never predicts warehouse.
 
 Tuning runs on Loudoun training sites only. This module refuses any site whose ID is not a
-training ID (R####, RN####, RP####) or whose geometry falls outside the train area.
+training ID (R, RN or RP plus digits) or whose geometry falls outside the train area.
 
     python -m dcfa.baseline          # grid search, writes data/baseline/
 """
@@ -29,7 +29,7 @@ BLOCK_M = 5_000
 N_FOLDS = 5
 TRAIN_TAG = "train_v2"
 OUT_DIR = geo.ROOT / "data" / "baseline"
-TRAIN_ID = r"^R(N|P)?\d{4}$"
+TRAIN_ID = r"^R(N|P)?\d+$"
 
 T1 = np.round(np.arange(0.20, 0.50 + 1e-9, 0.05), 2)   # NDVI
 T2 = np.round(np.arange(-0.10, 0.20 + 1e-9, 0.05), 2)  # BSI
