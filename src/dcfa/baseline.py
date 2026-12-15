@@ -30,6 +30,7 @@ N_FOLDS = 5
 TRAIN_TAG = "train_v2"
 OUT_DIR = geo.ROOT / "data" / "baseline"
 TRAIN_ID = r"^R(N|P)?\d+$"
+WINDOW = ("2017-01", "2026-11")  # months the thresholds were tuned on; pinned for the test run
 
 T1 = np.round(np.arange(0.20, 0.50 + 1e-9, 0.05), 2)   # NDVI
 T2 = np.round(np.arange(-0.10, 0.20 + 1e-9, 0.05), 2)  # BSI
@@ -132,6 +133,31 @@ def folds(sites: gpd.GeoDataFrame) -> np.ndarray:
     order = np.random.default_rng(prereg.SEED).permutation(len(uniq))
     fold_of = {uniq[j]: i % N_FOLDS for i, j in enumerate(order)}
     return block.map(fold_of).to_numpy()
+
+
+def window_months(tag: str) -> list[str]:
+    """The pinned month window, after checking the tag's month files cover it with no gap."""
+    have = {f.stem for f in (s2_series.OUT_ROOT / tag).glob("*.parquet")}
+    want = pd.period_range(*WINDOW, freq="M").strftime("%Y-%m").tolist()
+    missing = [m for m in want if m not in have]
+    if missing:
+        raise ValueError(f"{tag}: month files missing inside the pinned window: {missing}")
+    return want
+
+
+def apply_frozen(tag: str, site_ids: list[str]) -> pd.DataFrame:
+    """The frozen baseline on any sites' series, cut to the pinned window."""
+    frozen = json.loads((OUT_DIR / "thresholds.json").read_text())
+    if tuple(frozen["months"]) != WINDOW:
+        raise ValueError("pinned window differs from the one the thresholds were tuned on")
+    t = frozen["thresholds"]
+    months = window_months(tag)
+    series = s2_series.load(tag)
+    ix = indices(band_cube(series[series.month.isin(months)], site_ids, months))
+    clear, roof = detect(ix, t["t1_ndvi"], t["t2_bsi"], t["t3_brightness"])
+    return pd.DataFrame({"site_id": site_ids, "pred_dc": roof >= 0,
+                         "clear_month": [months[i] if i >= 0 else "" for i in clear],
+                         "roof_month": [months[i] if i >= 0 else "" for i in roof]})
 
 
 # ---- search -------------------------------------------------------------------------------
