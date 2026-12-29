@@ -1,5 +1,6 @@
 """The test runner is locked until approval, and its scores match hand sums and the frozen Loudoun numbers."""
 
+import json
 import math
 
 import geopandas as gpd
@@ -8,7 +9,7 @@ import pandas as pd
 import pytest
 from shapely.geometry import Point, box
 
-from dcfa import baseline, brackets, final_test, geo, model, s2_series
+from dcfa import baseline, brackets, final_report, final_test, geo, model, s2_series
 
 
 def test_nothing_runs_before_amendment_5_is_adopted():
@@ -130,6 +131,8 @@ def test_every_registered_score_comes_out_on_made_up_calls():
     assert sum(b["warehouse"].values()) - sum(a["warehouse"].values()) == 35 - 3
     assert out["construction_start"]["model|all"]["sites"] == 1 and len(out["brackets_not_scored"]) == 1
     assert out["construction_start_lots_undisturbed"]["baseline|all"]["sites"] == 2
+    text = final_report.report(json.loads(json.dumps(out)))
+    assert text.count("| Model |") == 2 * 2 * 3 + 2 * 3 and "nan" not in text.lower()
 
 
 def test_a_failed_download_leaves_no_month_behind_and_stops_the_run(tmp_path, monkeypatch):
