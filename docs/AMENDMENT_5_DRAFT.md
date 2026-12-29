@@ -1,4 +1,6 @@
-# Amendment 5 (draft, 2026-12-29): the choices the final test still leaves open
+# Amendment 5: the choices the final test still left open
+
+**Adopted 2026-12-29 at 20:44 UTC** (see `PREREGISTRATION.md`). Kept below as drafted.
 
 **State when written:** the audited labels (version 2) are committed. No chip, embedding, Sentinel-2 series,
 baseline output or model output exists for any test-area site, and no start-date photo has been opened. The

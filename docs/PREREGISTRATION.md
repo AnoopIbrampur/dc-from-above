@@ -484,3 +484,21 @@ three-class table is given both ways. This change was made after the blind answe
 first labels.
 
 The outcome is in `docs/TEST_LABELS.md`.
+
+### Amendment 5 (adopted 2026-12-29, before any test-area output existed)
+
+Adopted when the user approved the single test run, recorded at 20:44 UTC, as drafted in
+`docs/AMENDMENT_5_DRAFT.md` (commit d88e99a). The draft holds the full text. No threshold, weight, metric or win rule
+changes. In short:
+
+1. **Sites:** the 436 frame sites and S0001 are run. Sites labeled `cant_tell` are not scored, and their number is
+   reported.
+2. **Primary result as registered:** version 2 labels, frame sites with weight 1, S0001 with weight 50.175. S0001
+   carries about 70% of the data center weight, so the frame-only result is always given right beside it.
+3. **Also reported:** version 1 labels, high-confidence labels only, and a version without T0019.
+4. **Construction start:** brackets from NAIP photos, labeled by Claude and not checked by the auditor. 14 of 23
+   data centers are scored. Every timing score is given with a construction gravel lot read as graded ground
+   (main) and as a car park.
+5. **Three-class table:** neither method predicts `warehouse`, so that column is empty and its F1 of 0 counts in
+   macro-F1.
+6. **One run:** both methods are applied once, into one hashed file, and every score comes from that file.
