@@ -60,6 +60,10 @@ not reviewed.
 - The Sentinel-2 download is part of the test run. It does not start before the user approves the run.
 - It can be stopped and continued: finished months are kept, a month that fails is not saved, and nothing is
   computed until all 119 months are there.
+- **The Sentinel-2 reader was made lighter before the run.** It now downloads each needed block once instead of several
+  times. Seven training months, rebuilt with it, gave the same values as the files both methods were tuned on.
+- Where two overlapping tiles give a site the same number of clear pixels, which one is used is arbitrary, but the same
+  every time for the same sites. The training series was made the same way.
 - Both methods are applied once. Their outputs go into one file, whose hash is recorded. The runner refuses to
   overwrite it. All scores are computed from that file.
 - If a code error forces a second run, both results are reported with the fix (§9).
