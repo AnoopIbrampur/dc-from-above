@@ -1,0 +1,10 @@
+site_id,label,status,confidence,tells,note,source
+S0001,dc,built,high,3,rooftop cooling rows; generator yard along the east side; substation next door,both
+S0002,cant_tell,under_construction,low,0,graded pad with a grid of footings beside a road of flex warehouses,"v1, after a second look"
+S0003,other,under_construction,low,0,auditor's label,auditor
+S0004,other,under_construction,low,0,auditor's label,auditor
+S0005,warehouse,built,low,0,flex warehouse about 110 x 85 m; truck court,both
+S0006,warehouse,built,low,0,flex warehouse about 85 x 110 m; truck court,both
+S0007,other,built,low,0,municipal/utility complex about 90 x 100 m; no generator yard or cooling rows,"v1, auditor differed"
+S0008,warehouse,built,low,0,dark-roof industrial building about 75 x 125 m,both
+S0009,cant_tell,under_construction,low,0,large multi-storey concrete frame under construction; looks mixed-use but no tells either way,"v1, after a second look"

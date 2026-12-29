@@ -1,0 +1,103 @@
+{
+ "started": "2026-12-29T18:25:56Z",
+ "blind_closed": "2026-12-29T18:47:05Z",
+ "agreement": {
+  "all": {
+   "sites": 135,
+   "not_sure": 2,
+   "answered": 133,
+   "same": 71,
+   "kappa": 0.3
+  },
+  "dc": {
+   "sites": 23,
+   "not_sure": 0,
+   "answered": 23,
+   "same": 15,
+   "kappa": 0.0
+  },
+  "cant_tell": {
+   "sites": 3,
+   "not_sure": 0,
+   "answered": 3,
+   "same": 0,
+   "kappa": 0.0
+  },
+  "low": {
+   "sites": 43,
+   "not_sure": 1,
+   "answered": 42,
+   "same": 14,
+   "kappa": -0.063
+  },
+  "random": {
+   "sites": 30,
+   "not_sure": 0,
+   "answered": 30,
+   "same": 15,
+   "kappa": 0.182
+  },
+  "warehouse": {
+   "sites": 27,
+   "not_sure": 1,
+   "answered": 26,
+   "same": 23,
+   "kappa": 0.0
+  },
+  "swept": {
+   "sites": 9,
+   "not_sure": 0,
+   "answered": 9,
+   "same": 4,
+   "kappa": 0.274
+  }
+ },
+ "changed": [
+  {
+   "site_id": "T0102",
+   "group": "cant_tell",
+   "first": "cant_tell",
+   "final": "other"
+  },
+  {
+   "site_id": "S0003",
+   "group": "swept",
+   "first": "cant_tell",
+   "final": "other"
+  },
+  {
+   "site_id": "S0004",
+   "group": "swept",
+   "first": "cant_tell",
+   "final": "other"
+  },
+  {
+   "site_id": "T0019",
+   "group": "dc",
+   "first": "dc",
+   "final": "other"
+  }
+ ],
+ "differences_not_reviewed": [
+  {
+   "first": "other",
+   "blind": "warehouse",
+   "sites": 36
+  },
+  {
+   "first": "warehouse",
+   "blind": "other",
+   "sites": 3
+  }
+ ],
+ "review_the_rest": false,
+ "test_sites": {
+  "other": 366,
+  "dc": 22,
+  "warehouse": 46,
+  "cant_tell": 2
+ },
+ "swept_data_centers": [
+  "S0001"
+ ]
+}
