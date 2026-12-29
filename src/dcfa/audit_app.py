@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import threading
 from datetime import UTC, datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -29,10 +30,17 @@ PORT = 8140
 LABELS = ("dc", "warehouse", "other", "not_sure")
 TELLS = ("cooling", "generators", "substation", "no_docks")
 MIN_TELLS = 2
+RECORDS = re.compile(r"DEQ|permit|\b[TS]\d{4}\b|Phase \d", re.IGNORECASE)  # public records and site IDs
 
 
 class BadAnswer(ValueError):
     pass
+
+
+def shown_note(note: str) -> str:
+    """The first note without the parts that cite public records, which §3.3 keeps apart from the label."""
+    note = re.sub(r"\s*\(([^)]*)\)", lambda m: "" if RECORDS.search(m[1]) else m[0], note)
+    return "; ".join(p.strip() for p in note.split(";") if p.strip() and not RECORDS.search(p))
 
 
 class Audit:
@@ -79,7 +87,7 @@ class Audit:
                 s = self.sites[left[0]]
                 mine = self.data["blind"][s["site_id"]]
                 out |= {"item": self._item(left[0]), "next": self._item(left[1]) if len(left) > 1 else None,
-                        "first": {"label": s["label"], "note": s["note"]}, "mine": mine}
+                        "first": {"label": s["label"], "note": shown_note(s["note"])}, "mine": mine}
         return out
 
     def _item(self, n: int) -> dict:

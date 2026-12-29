@@ -76,7 +76,8 @@ def summary(sites: list[dict], answers: dict, settled: dict[str, dict]) -> dict:
                for s in sites if settled[s["site_id"]]["label"] != s["label"]]
     return {"started": answers["started"], "blind_closed": answers["blind_closed"], "agreement": groups,
             "changed": changed,
-            "random_sites_that_became_dc": sum(c["group"] == "random" and c["final"] == "dc" for c in changed)}
+            "review_the_rest": any(c["group"] == "random" and c["first"] == "other" and c["final"] == "dc"
+                                   for c in changed)}
 
 
 def write(sites: list[dict], answers: dict, labels: Path = audit.LABELS, v2: Path = V2,

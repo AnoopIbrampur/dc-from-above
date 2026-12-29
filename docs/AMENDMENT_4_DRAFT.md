@@ -22,12 +22,16 @@ rules, and that time is recorded with the answers.
 
 1. **Blind first.** Sites come in a random order (seed 20261214) with no ID, label, note, group or DEQ record.
    The auditor picks data center, warehouse, something else, or not sure.
-2. **Data center needs two tells**, as in §3.3. The auditor ticks the ones they see.
+2. **Data center needs two tells**, as in §3.3. The auditor ticks the ones they see. The outline marks the building
+   or buildings to judge. Cooling units, generators or a substation right beside them on the same site count too,
+   because §3.3 puts the generator yard beside the building. For bare ground or a half-built site, the answer is
+   not sure unless two tells are visible.
 3. **Mixed sites.** A site is a data center if any building inside the outline meets the two-tell rule. The first
    pass worked this way. For the two point sites, the buildings that count are those within 150 m of the point,
    the same distance §3.1 uses.
 4. **Second look.** Only the sites where the two answers differ come back, with both labels and the first note
-   shown. The auditor's final answer replaces the first label.
+   shown. Parts of a note that cite a public record are hidden (T0019, T0020, T0135, T0190), because §3.3 keeps
+   records apart from the label. The auditor's final answer replaces the first label.
 5. **Not sure keeps the first label**, with its confidence set to low. It does not turn a site into `cant_tell`,
    because that would drop it from the scoring.
    A site where the two blind answers differ also ends as low confidence, whoever is right. Everywhere else the
@@ -35,9 +39,11 @@ rules, and that time is recorded with the answers.
 6. **Files.** `test_sites.csv` (version 1) is never edited. The result is `test_sites_v2.csv`, held to the same
    checks. An audited swept object that ends as a data center joins the sweep stratum with weight 50.2, and one
    that ends as anything else leaves it.
-7. **If any of the 30 random sites ends as a data center,** the auditor also reviews the other 310
-   high-confidence sites before the test run. Even 0 of 30 leaves room for an error rate of about 10%, and the
-   result will say so.
+7. **When the rest must be reviewed.** The 310 sites left out of the audit are all high-confidence `other`. The 26
+   random sites with that label stand in for them. If any of the 26 ends as a data center, the auditor also reviews
+   the 310 before the test run. Even 0 of 26 leaves room for an error rate of about 11%, and the result will say
+   so. A data center found among the 27 added sites does not trigger this, because every site of that kind is
+   already in the audit.
 8. **Agreement** is computed from the blind answers and reported by group: data center, can't tell, low
    confidence, random, the 27 added sites and swept.
 
@@ -59,6 +65,11 @@ had been seen again). The three differences are all in the audit. Details are in
 
 - The repository is public and its old audit packet lists the first labels. The auditor was told in chat that
   T0020 was labeled a data center and that its photo showed a road.
+- While the page was being tested, the auditor's screen could show a few of the photos. One test screen showed the
+  photo, first label and note of S0001, the site with weight 50.2. The auditor was also told that a mismatch in
+  the repeat had led to 27 similar sites being added, without the class. The
+  chat history of this work also holds first labels in its tool output, so the audit page asks the auditor not to
+  look there.
 - Before repeating the 44, the labeler had read the first labels of some of them again while preparing this
   audit. Those sites are named with the result, and the agreement is given with and without them.
 

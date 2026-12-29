@@ -10,7 +10,7 @@ from http.server import ThreadingHTTPServer
 import pytest
 from shapely.geometry import box
 
-from dcfa import audit_app, audit_result, audit_views
+from dcfa import audit, audit_app, audit_result, audit_views
 
 
 def site(i, label, group="low", confidence="high", kind="outline", size=100):
@@ -129,8 +129,54 @@ def test_version_2_keeps_every_site_and_version_1_is_untouched(a, sites, tmp_pat
     assert [(r["site_id"], r["label"], r["source"]) for r in v2] == [
         ("T0001", "dc", "both"), ("T0002", "warehouse", "both"), ("T0003", "dc", "auditor"),
         ("T0004", "cant_tell", "v1, auditor not sure"), ("T0005", "other", "v1, not audited")]
-    assert got["random_sites_that_became_dc"] == 1
+    assert got["review_the_rest"] is True  # a random site labeled other became a data center
     assert got["agreement"]["all"] == {"sites": 4, "not_sure": 1, "answered": 3, "same": 2, "kappa": 0.5}
+
+
+def test_public_records_and_ids_are_cut_from_the_notes():
+    cut = audit_app.shown_note
+    assert cut("DEQ point-only site; campus halls with generator rows") == "campus halls with generator rows"
+    assert cut("a new hall (DEQ VA-1/2); rest is office (mostly)") == "a new hall; rest is office (mostly)"
+    assert cut("the permitted campus lies east (see T0020)") == ""
+    for s in audit_views.sites():
+        assert not audit_app.RECORDS.search(cut(s["note"])), s["site_id"]
+
+
+def test_a_full_audit_of_the_real_sites_gives_valid_labels(tmp_path):
+    """Scripted answers for all 135 sites, saved only in tmp_path: agree, disagree and not sure in turn."""
+    sites = audit_views.sites()
+    state = audit_app.Audit(sites, tmp_path / "answers.json")
+    state.start()
+
+    def give(label):
+        state.answer(state.state()["item"]["n"], label, ["cooling", "no_docks"] if label == "dc" else [])
+
+    for i, s in enumerate(sites):
+        first = "not_sure" if s["label"] == "cant_tell" else s["label"]
+        give([first, "dc", "not_sure", "warehouse"][i % 4])
+    state.close_blind()
+    turn = 0
+    while state.stage() == "second":
+        give(["dc", "other", "not_sure"][turn % 3])
+        turn += 1
+    out = [tmp_path / n for n in ("v2.csv", "sweep.csv", "summary.json")]
+    got = audit_result.write(sites, state.data, audit.LABELS, *out)
+    v1 = list(csv.DictReader(audit.LABELS.open()))
+    v2 = list(csv.DictReader(out[0].open()))
+    assert [r["site_id"] for r in v2] == [r["site_id"] for r in v1] and len(v2) == 436
+    swept = list(csv.DictReader(out[1].open()))
+    assert len(swept) == 9
+    for r in v2 + swept:
+        assert None not in r and None not in r.values() and "," not in r["note"], r
+        assert r["label"] in {"dc", "warehouse", "other", "cant_tell"}, r
+        assert r["status"] in {"built", "under_construction"} and r["confidence"] in {"high", "low"}, r
+        assert (int(r["tells"]) >= 2) or r["label"] != "dc", r
+    audited = {s["site_id"] for s in sites}
+    for a, b in zip(v1, v2, strict=True):
+        if a["site_id"] not in audited:
+            assert {k: b[k] for k in a} == a
+    assert sum(g["sites"] for k, g in got["agreement"].items() if k != "all") == got["agreement"]["all"]["sites"] == 135
+    assert not (audit_app.ANSWERS.exists() and audit_app.ANSWERS.samefile(tmp_path / "answers.json"))
 
 
 def test_kappa_by_hand():

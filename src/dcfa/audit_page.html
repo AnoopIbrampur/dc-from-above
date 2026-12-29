@@ -66,10 +66,13 @@
   <h2>The rules you are agreeing to</h2>
   <ul>
     <li>You answer first, without seeing the label already given. Afterwards you see only the ones where the two differ, and your final answer wins.</li>
-    <li>A data center needs at least two of the four signs.</li>
+    <li>A data center needs at least two of the four signs. Cooling units, generators or a substation right beside the building on the same site count.</li>
     <li>If one building inside the outline is a data center, the whole site counts as one.</li>
-    <li>Not sure keeps the label already given and marks it as low confidence.</li>
-    <li>Please don't look sites up on a map or in the repo while you do this.</li>
+    <li>For bare ground or a half-built site, pick not sure unless you can see two signs.</li>
+    <li>Not sure keeps the label already given. Those sites, and the ones where the two answers differ, are marked low confidence.</li>
+    <li>The final test uses the checked labels. The result with the first labels is reported beside it.</li>
+    <li>Depending on the results, you may be asked to check more photos before the final test.</li>
+    <li>Please don't look sites up on a map, in the repo or in the chat history while you do this.</li>
   </ul>
   <p class="soft">The full version is in docs/AMENDMENT_4_DRAFT.md.</p>
   <button class="go" id="start">Start</button>
@@ -130,7 +133,7 @@
     <figure><div class="crop"><img src="/example?i=2" alt=""></div><figcaption><b>Warehouse.</b> A plain roof, with trailers parked at a long wall of loading docks.</figcaption></figure>
     <figure><div class="crop"><img src="/example?i=3" alt=""></div><figcaption><b>Something else.</b> This one is a school. Offices, shops and factories also go here.</figcaption></figure>
   </div>
-  <p>For bare ground or a half-built site, pick not sure unless you can see two data center signs.</p>
+  <p>Equipment right beside the building on the same site counts, even outside the pink outline.</p>
 </template>
 
 <script>
@@ -204,12 +207,13 @@ function show(s) {
   $('#count').textContent = `${s.stage === 'blind' ? 'Photo' : 'Difference'} ${s.done + 1} of ${s.total}`;
   $('#fill').style.width = `${s.done / s.total * 100}%`;
   $('#ask').textContent = s.stage === 'blind' ? 'What is this?' : 'What is your final answer?';
-  $('#where').textContent = {outline:'Judge what is inside the pink outline.', point:'Judge the buildings that the pink circle touches or holds.',
-    object:'Judge whatever is at the centre of the pink circle.'}[s.item.kind];
+  $('#where').textContent = {outline:'The pink outline marks the building or buildings to judge. Equipment right beside them on the same site counts too.',
+    point:'Judge the buildings that the pink circle touches or holds. Equipment right beside them on the same site counts too.',
+    object:'Judge whatever is at the centre of the pink circle. Equipment right beside it on the same site counts too.'}[s.item.kind];
   const box = $('#compare'); box.hidden = s.stage !== 'second'; box.replaceChildren();
   if (s.stage === 'second') {
     const line = (who, text) => { const p = document.createElement('p'), b = document.createElement('b'); b.textContent = who; p.append(b, ' ' + text); box.append(p); };
-    line('First label:', `${NAMES[s.first.label]}. ${s.first.note}`);
+    line('First label:', NAMES[s.first.label] + (s.first.note ? ` (${s.first.note})` : ''));
     line('You said:', NAMES[s.mine.label] + (s.mine.tells.length ? ` (${s.mine.tells.map(t => SIGNS[t]).join(', ')})` : ''));
   }
   look(s.item.view);
