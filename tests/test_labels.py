@@ -140,7 +140,7 @@ def test_recorded_label_hashes_match_the_files():
     import re
 
     doc = (ROOT / "docs/TEST_LABELS.md").read_text()
-    pairs = re.findall(r"^([0-9a-f]{64})  (\S+)$", doc, flags=re.M)
+    pairs = re.findall(r"^([0-9a-f]{64})  (\S+)$", doc, flags=re.MULTILINE)
     assert len(pairs) == 8
     for digest, name in pairs:
         assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest, name
