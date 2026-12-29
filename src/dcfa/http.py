@@ -1,13 +1,15 @@
 """Polite HTTP: generic User-Agent, per-host throttle, every response cached on disk.
 
 A cached response is returned without touching the network, so re-running a step never
-re-downloads. Errors are raised, never retried around: if a server blocks us, we stop.
+re-downloads. Errors are raised, never retried around: if a server blocks us, we stop. The one
+exception is "busy" (429, 503): we wait as long as it asks, a few times, then stop.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
+import threading
 import time
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit
@@ -19,6 +21,9 @@ CACHE_DIR = Path(__file__).resolve().parents[2] / "data" / "cache" / "http"
 MIN_INTERVAL_S = 1.0  # at most one request per second per host
 
 _last_hit: dict[str, float] = {}
+_turn = threading.Lock()  # threads take turns, so the interval holds across all of them
+BUSY = (429, 503)
+BUSY_TRIES = 6
 _session = requests.Session()
 _session.headers["User-Agent"] = USER_AGENT
 
@@ -31,10 +36,17 @@ def cache_key(method: str, url: str, params: dict | None = None, body: object = 
 
 
 def _throttle(host: str, interval: float) -> None:
-    wait = _last_hit.get(host, 0.0) + interval - time.monotonic()
-    if wait > 0:
-        time.sleep(wait)
-    _last_hit[host] = time.monotonic()
+    with _turn:
+        wait = _last_hit.get(host, 0.0) + interval - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+        _last_hit[host] = time.monotonic()
+
+
+def _busy_wait(retry_after: str | None, attempt: int) -> float:
+    """Seconds to wait when a host says it is busy: what it asks for, or 5, 10, 20, ... seconds."""
+    asked = float(retry_after) if retry_after and retry_after.isdigit() else 0.0
+    return min(max(asked, 5.0 * 2**attempt), 120.0)
 
 
 def fetch(
@@ -59,10 +71,14 @@ def fetch(
     path = cdir / key[:2] / key
     if cache and path.exists():
         return path.read_bytes()
-    _throttle(urlsplit(url).netloc, interval)
-    r = _session.request(
-        method, url, params=params, json=json_body, data=form, files=files, timeout=timeout
-    )
+    for attempt in range(BUSY_TRIES):
+        _throttle(urlsplit(url).netloc, interval)
+        r = _session.request(
+            method, url, params=params, json=json_body, data=form, files=files, timeout=timeout
+        )
+        if r.status_code not in BUSY or attempt == BUSY_TRIES - 1:
+            break
+        time.sleep(_busy_wait(r.headers.get("Retry-After"), attempt))
     r.raise_for_status()
     if cache:
         path.parent.mkdir(parents=True, exist_ok=True)

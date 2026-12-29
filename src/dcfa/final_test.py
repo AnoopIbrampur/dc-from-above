@@ -77,7 +77,7 @@ def ready() -> dict:
     """Everything that can be checked without computing anything on a test site."""
     sites = chip_sites()
     pts = model.site_points(sites)
-    with ThreadPoolExecutor(8) as ex:
+    with ThreadPoolExecutor(2) as ex:
         photo = list(ex.map(_has_photo, [(x, y) for _, x, y in pts]))
     frozen = json.loads((model.OUT_DIR / "freeze.json").read_text())
     base = json.loads((baseline.OUT_DIR / "thresholds.json").read_text())

@@ -52,6 +52,10 @@ def footprints() -> dict[str, tuple[BaseGeometry, BaseGeometry]]:
 
 
 def _panel(site_id: str, outline: BaseGeometry, foot: BaseGeometry, year: int) -> tuple[Image.Image, str]:
+    """One photo with the footprint drawn on it, and its date. Kept on disk, so a stopped run can go on."""
+    kept = list(PHOTO_DIR.glob(f"{site_id}_{year}_*.png"))
+    if kept:
+        return Image.open(kept[0]).convert("RGB"), kept[0].stem.split("_")[2].replace("none", "")
     x0, y0, x1, y1 = outline.bounds
     cx, cy, half = (x0 + x1) / 2, (y0 + y1) / 2, max(x1 - x0, y1 - y0) / 2 + MARGIN_M
     lon, lat = Transformer.from_crs(geo.UTM, geo.WGS84, always_xy=True).transform(cx, cy)
@@ -67,6 +71,7 @@ def _panel(site_id: str, outline: BaseGeometry, foot: BaseGeometry, year: int) -
                 for x, y in poly.exterior.coords], fill=(255, 0, 255), width=1)
     d.rectangle([0, 0, 250, 16], fill=(0, 0, 0))
     d.text((4, 2), f"{site_id}  {date or f'{year}: no photo'}  {2 * half:.0f} m", fill=(255, 255, 0))
+    img.save(PHOTO_DIR / f"{site_id}_{year}_{date or 'none'}.png")
     return img, date
 
 
@@ -74,7 +79,7 @@ def photos() -> None:
     PHOTO_DIR.mkdir(parents=True, exist_ok=True)
     sites = footprints()
     jobs = [(i, y) for i in sites for y in YEARS]
-    with ThreadPoolExecutor(6) as ex:
+    with ThreadPoolExecutor(3) as ex:
         got = dict(zip(jobs, ex.map(lambda j: _panel(j[0], *sites[j[0]], j[1]), jobs), strict=True))
     for i in sites:
         strip = Image.new("RGB", (PX * len(YEARS), PX))
