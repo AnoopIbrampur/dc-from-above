@@ -61,7 +61,7 @@ not reviewed.
 - It can be stopped and continued: finished months are kept, a month that fails is not saved, and nothing is
   computed until all 119 months are there.
 - **The Sentinel-2 reader was made lighter before the run.** It now downloads each needed block once instead of several
-  times. Seven training months, rebuilt with it, gave the same values as the files both methods were tuned on.
+  times. Nine training months, rebuilt with it, gave the same values as the files both methods were tuned on.
 - Where two overlapping tiles give a site the same number of clear pixels, which one is used is arbitrary, but the same
   every time for the same sites. The training series was made the same way.
 - Both methods are applied once. Their outputs go into one file, whose hash is recorded. The runner refuses to
