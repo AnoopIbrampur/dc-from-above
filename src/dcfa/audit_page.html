@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Label check</title>
+<style>
+  :root { --bg:#f5f5f2; --card:#fff; --ink:#1c1e21; --soft:#5d636b; --line:#d9dad5; --accent:#0a5c8a; --on:#fff; --pick:#e3eff6; --bad:#a3341f; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#15171a; --card:#1e2125; --ink:#eceef0; --soft:#a4abb3; --line:#343940; --accent:#6db6e0; --on:#0d1a22; --pick:#203341; --bad:#f0907c; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.45 system-ui, sans-serif; }
+  button { font:inherit; color:inherit; cursor:pointer; }
+  button:focus-visible, .photo:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  h1 { font-size:1.6rem; line-height:1.2; margin:0 0 12px; }
+  h2 { font-size:1.15rem; margin:0 0 4px; }
+  p { margin:0 0 12px; }
+  .soft { color:var(--soft); }
+  [hidden] { display:none !important; }
+
+  #work { display:grid; grid-template-columns:minmax(0,1fr) 330px; gap:20px; padding:16px; height:100vh; height:100dvh; }
+  .photo { position:relative; overflow:hidden; background:#000; border-radius:6px; min-height:0; display:grid; place-items:center; cursor:zoom-in; }
+  .photo.zoomed { cursor:zoom-out; }
+  .photo img { max-width:100%; max-height:100%; width:100%; height:100%; object-fit:contain; display:block; transition:transform .15s; }
+  .photo .wait { position:absolute; inset:auto 0 16px; text-align:center; color:#fff; text-shadow:0 1px 3px #000; pointer-events:none; }
+  .side { display:flex; flex-direction:column; gap:14px; min-height:0; overflow-y:auto; }
+  .bar { height:6px; border-radius:3px; background:var(--line); overflow:hidden; }
+  .bar i { display:block; height:100%; background:var(--accent); }
+  .views { display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--line); border-radius:6px; overflow:hidden; background:var(--card); }
+  .views button { border:0; background:none; padding:8px 4px; font-size:.88rem; }
+  .views button + button { border-left:1px solid var(--line); }
+  .views button[aria-pressed=true] { background:var(--pick); font-weight:600; }
+  .picks { display:grid; gap:8px; }
+  .picks button, .signs button { display:flex; align-items:center; gap:12px; width:100%; min-height:48px; padding:8px 12px; text-align:left; background:var(--card); border:1px solid var(--line); border-radius:6px; }
+  .picks button:hover, .signs button:hover { border-color:var(--accent); }
+  .signs { display:grid; gap:8px; }
+  .signs button[aria-pressed=true] { background:var(--pick); border-color:var(--accent); }
+  kbd { font:600 .8rem/1 ui-monospace, monospace; min-width:24px; padding:5px 0; text-align:center; border:1px solid var(--line); border-radius:4px; color:var(--soft); background:var(--bg); }
+  .go { background:var(--accent); color:var(--on); border:0; border-radius:6px; padding:12px 20px; font-weight:600; min-height:48px; }
+  .go:disabled { opacity:.45; cursor:default; }
+  .link { border:0; background:none; padding:6px 0; color:var(--accent); text-align:left; }
+  .note { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:12px; }
+  .note p:last-child { margin:0; }
+  .foot { margin-top:auto; display:flex; justify-content:space-between; }
+  #error { color:var(--bad); min-height:1.4em; margin:0; }
+
+  .page { max-width:860px; margin:0 auto; padding:32px 20px 48px; }
+  .page ul { margin:0 0 20px; padding-left:20px; } .page li { margin-bottom:6px; }
+  .examples { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin:0 0 24px; }
+  .examples figure { margin:0; background:var(--card); border:1px solid var(--line); border-radius:6px; overflow:hidden; display:flex; flex-direction:column; }
+  .examples .crop { aspect-ratio:4/3; overflow:hidden; } .examples img { width:100%; height:100%; object-fit:cover; display:block; }
+  .examples figcaption { padding:10px 12px; font-size:.93rem; }
+  dialog { border:0; padding:0; background:var(--bg); color:inherit; border-radius:8px; width:min(900px,94vw); max-height:92vh; }
+  dialog::backdrop { background:rgba(0,0,0,.6); }
+  @media (max-width:820px) {
+    #work { grid-template-columns:1fr; height:auto; padding:10px; } .photo { aspect-ratio:1; } .side { overflow:visible; }
+    .examples { grid-template-columns:1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { .photo img { transition:none; } }
+</style>
+
+<main id="intro" class="page" hidden>
+  <h1>Check the test labels</h1>
+  <p>You will see <span class="total"></span> aerial photos, one at a time. Say what each building is. It takes about 15 to 20 minutes, and every answer is saved, so you can stop and come back.</p>
+  <div class="guide"></div>
+  <h2>The rules you are agreeing to</h2>
+  <ul>
+    <li>You answer first, without seeing the label already given. Afterwards you see only the ones where the two differ, and your final answer wins.</li>
+    <li>A data center needs at least two of the four signs.</li>
+    <li>If one building inside the outline is a data center, the whole site counts as one.</li>
+    <li>Not sure keeps the label already given and marks it as low confidence.</li>
+    <li>Please don't look sites up on a map or in the repo while you do this.</li>
+  </ul>
+  <p class="soft">The full version is in docs/AMENDMENT_4_DRAFT.md.</p>
+  <button class="go" id="start">Start</button>
+</main>
+
+<main id="closing" class="page" hidden>
+  <h1>That was the last photo</h1>
+  <p>You answered all <span class="total"></span>, <span id="unsure"></span> of them with not sure.</p>
+  <p>Next you will see the sites where your answer differs from the first label. Once you go on, your first answers can no longer be changed.</p>
+  <p><button class="go" id="close">Show the differences</button></p>
+  <button class="link undo">Change the last answer</button>
+</main>
+
+<main id="done" class="page" hidden>
+  <h1>Finished. Thank you.</h1>
+  <p>Every answer is saved. You can close this page and say in the chat that you are done.</p>
+  <button class="link undo" id="undodone">Change the last answer</button>
+</main>
+
+<div id="work" hidden>
+  <div class="photo" id="photo" tabindex="0" role="button" aria-label="Zoom the photo"><img id="img" alt="Aerial photo of the site"><div class="wait" id="wait" hidden></div></div>
+  <div class="side">
+    <div><p class="soft" id="count" style="margin-bottom:6px"></p><div class="bar"><i id="fill"></i></div></div>
+    <div class="views" role="group" aria-label="Photo">
+      <button data-view="close">Close up</button><button data-view="whole">Wider</button><button data-view="before">In 2023</button>
+    </div>
+    <div class="note" id="compare" hidden></div>
+    <div><h2 id="ask"></h2><p class="soft" id="where" style="margin:0"></p></div>
+    <div class="picks" id="picks">
+      <button data-label="dc"><kbd>1</kbd>Data center</button>
+      <button data-label="warehouse"><kbd>2</kbd>Warehouse</button>
+      <button data-label="other"><kbd>3</kbd>Something else</button>
+      <button data-label="not_sure"><kbd>4</kbd>Not sure</button>
+    </div>
+    <div id="signs" hidden>
+      <p>Which signs do you see? Pick at least two.</p>
+      <div class="signs">
+        <button data-tell="cooling" aria-pressed="false"><kbd>A</kbd>Rows of identical cooling units</button>
+        <button data-tell="generators" aria-pressed="false"><kbd>B</kbd>A row of 4 or more generators</button>
+        <button data-tell="substation" aria-pressed="false"><kbd>C</kbd>A fenced substation on the site</button>
+        <button data-tell="no_docks" aria-pressed="false"><kbd>D</kbd>Few or no loading docks</button>
+      </div>
+      <button class="go" id="save" disabled style="width:100%;margin-top:12px">Save as data center</button>
+      <button class="link" id="back">Pick something else</button>
+    </div>
+    <p id="error" role="alert"></p>
+    <div class="foot"><button class="link undo">Undo last</button><button class="link" id="help">Show examples</button></div>
+  </div>
+</div>
+
+<dialog id="guide"><div class="page" style="padding:24px"><div class="guide"></div><button class="go" id="shut">Back to the photo</button></div></dialog>
+
+<template id="guidetext">
+  <h2>What to look for</h2>
+  <div class="examples">
+    <figure><div class="crop"><img src="/example?i=0" alt=""></div><figcaption><b>Data center.</b> Rows of cooling units cover the roof, generators line the sides, and it has its own substation.</figcaption></figure>
+    <figure><div class="crop"><img src="/example?i=1" alt=""></div><figcaption><b>Data center.</b> Long rows of identical generator boxes along both sides, and no loading docks.</figcaption></figure>
+    <figure><div class="crop"><img src="/example?i=2" alt=""></div><figcaption><b>Warehouse.</b> A plain roof, with trailers parked at a long wall of loading docks.</figcaption></figure>
+    <figure><div class="crop"><img src="/example?i=3" alt=""></div><figcaption><b>Something else.</b> This one is a school. Offices, shops and factories also go here.</figcaption></figure>
+  </div>
+  <p>For bare ground or a half-built site, pick not sure unless you can see two data center signs.</p>
+</template>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const NAMES = {dc:'data center', warehouse:'warehouse', other:'something else', cant_tell:"can't tell", not_sure:'not sure'};
+const SIGNS = {cooling:'cooling units', generators:'generators', substation:'substation', no_docks:'few or no docks'};
+let state, view, tells = new Set(), busy = false;
+$$('.guide').forEach(g => g.append($('#guidetext').content.cloneNode(true)));
+
+async function send(path, body = {}) {
+  if (busy) return;
+  busy = true; $('#error').textContent = '';
+  try {
+    const r = await fetch(path, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error);
+    show(d);
+  } catch (e) {
+    $('#error').textContent = e instanceof TypeError ? 'The answer was not saved. The audit program may have stopped.' : `Not saved: ${e.message}.`;
+  } finally { busy = false; }
+}
+
+function photo(n, v) { return `/photo?n=${n}&view=${v}`; }
+
+function look(v) {
+  view = v;
+  $$('.views button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v));
+  zoom(null);
+  const img = $('#img'), src = photo(state.item.n, v), wait = $('#wait');
+  wait.hidden = false; wait.textContent = v === 'before' ? 'Loading the 2023 photo, about 10 seconds' : 'Loading';
+  img.style.visibility = 'hidden';
+  img.onload = () => { wait.hidden = true; img.style.visibility = ''; };
+  img.onerror = () => { wait.textContent = 'This photo could not be loaded.'; };
+  img.src = src;
+}
+
+function zoom(e) {
+  const box = $('#photo'), img = $('#img');
+  if (!e || box.classList.contains('zoomed')) { box.classList.remove('zoomed'); img.style.transform = ''; return; }
+  const r = box.getBoundingClientRect(), x = e.clientX || r.left + r.width / 2, y = e.clientY || r.top + r.height / 2;
+  img.style.transformOrigin = `${(x - r.left) / r.width * 100}% ${(y - r.top) / r.height * 100}%`;
+  img.style.transform = 'scale(2.5)'; box.classList.add('zoomed');
+}
+
+function signs(on) {
+  tells.clear();
+  $('#signs').hidden = !on; $('#picks').hidden = on;
+  $$('[data-tell]').forEach(b => b.setAttribute('aria-pressed', false));
+  $('#save').disabled = true;
+}
+
+function toggle(t) {
+  tells.has(t) ? tells.delete(t) : tells.add(t);
+  $(`[data-tell=${t}]`).setAttribute('aria-pressed', tells.has(t));
+  $('#save').disabled = tells.size < 2;
+}
+
+function pick(label) { label === 'dc' ? signs(true) : send('/answer', {n:state.item.n, label, tells:[]}); }
+function save() { if (tells.size >= 2) send('/answer', {n:state.item.n, label:'dc', tells:[...tells]}); }
+
+function show(s) {
+  state = s;
+  const working = s.stage === 'blind' || s.stage === 'second';
+  for (const id of ['intro', 'closing', 'done']) $('#' + id).hidden = s.stage !== id;
+  $('#work').hidden = !working;
+  $$('.total').forEach(e => e.textContent = s.total);
+  if (s.stage === 'closing') $('#unsure').textContent = s.unsure;
+  if (s.stage === 'done') $('#undodone').hidden = !s.total;
+  if (!working) return;
+  signs(false);
+  $('#count').textContent = `${s.stage === 'blind' ? 'Photo' : 'Difference'} ${s.done + 1} of ${s.total}`;
+  $('#fill').style.width = `${s.done / s.total * 100}%`;
+  $('#ask').textContent = s.stage === 'blind' ? 'What is this?' : 'What is your final answer?';
+  $('#where').textContent = {outline:'Judge what is inside the pink outline.', point:'Judge the buildings that the pink circle touches or holds.',
+    object:'Judge whatever is at the centre of the pink circle.'}[s.item.kind];
+  const box = $('#compare'); box.hidden = s.stage !== 'second'; box.replaceChildren();
+  if (s.stage === 'second') {
+    const line = (who, text) => { const p = document.createElement('p'), b = document.createElement('b'); b.textContent = who; p.append(b, ' ' + text); box.append(p); };
+    line('First label:', `${NAMES[s.first.label]}. ${s.first.note}`);
+    line('You said:', NAMES[s.mine.label] + (s.mine.tells.length ? ` (${s.mine.tells.map(t => SIGNS[t]).join(', ')})` : ''));
+  }
+  look(s.item.view);
+  if (s.next) new Image().src = photo(s.next.n, s.next.view);
+}
+
+$('#start').onclick = () => send('/start');
+$('#close').onclick = () => send('/close');
+$('#save').onclick = save;
+$('#back').onclick = () => signs(false);
+$('#help').onclick = () => $('#guide').showModal();
+$('#shut').onclick = () => $('#guide').close();
+$('#photo').onclick = zoom;
+$$('.undo').forEach(b => b.onclick = () => send('/undo'));
+$$('[data-label]').forEach(b => b.onclick = () => pick(b.dataset.label));
+$$('[data-tell]').forEach(b => b.onclick = () => toggle(b.dataset.tell));
+$$('[data-view]').forEach(b => b.onclick = () => look(b.dataset.view));
+addEventListener('keydown', e => {
+  if ($('#work').hidden || $('#guide').open || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+  const k = e.key.toLowerCase(), onSigns = !$('#signs').hidden;
+  if (!onSigns && '1234'.includes(k)) pick(['dc', 'warehouse', 'other', 'not_sure'][k - 1]);
+  else if (onSigns && 'abcd'.includes(k)) toggle(['cooling', 'generators', 'substation', 'no_docks']['abcd'.indexOf(k)]);
+  else if (onSigns && k === 'enter' && e.target.tagName !== 'BUTTON') save();
+  else if (onSigns && k === 'escape') signs(false);
+  else if (k === 'w') look(view === 'whole' ? 'close' : 'whole');
+  else if (k === 'z') zoom({});
+  else return;
+  e.preventDefault();
+});
+// After a mouse click the button would keep the focus and swallow Enter. Tabbing to a button still works.
+addEventListener('click', e => { if (e.detail) document.activeElement?.blur(); });
+fetch('/state').then(r => r.json()).then(show);
+</script>
+</html>

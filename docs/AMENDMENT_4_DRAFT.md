@@ -26,6 +26,8 @@ rules, and that time is recorded with the answers.
    shown. The auditor's final answer replaces the first label.
 5. **Not sure keeps the first label**, with its confidence set to low. It does not turn a site into `cant_tell`,
    because that would drop it from the scoring.
+   A site where the two blind answers differ also ends as low confidence, whoever is right. Everywhere else the
+   first confidence and status stay.
 6. **Files.** `test_sites.csv` (version 1) is never edited. The result is `test_sites_v2.csv`, held to the same
    checks. An audited swept object that ends as a data center joins the sweep stratum with weight 50.2, and one
    that ends as anything else leaves it.

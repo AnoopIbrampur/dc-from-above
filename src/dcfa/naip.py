@@ -35,12 +35,14 @@ def item_for_year(lon: float, lat: float, year: int) -> dict | None:
     return hits[-1] if hits else None
 
 
-def read_chip(item: dict, lon: float, lat: float, half_m: float) -> np.ndarray:
+def read_chip(item: dict, lon: float, lat: float, half_m: float, px: int | None = None) -> np.ndarray:
+    """The square around the point, at native resolution, or at `px` pixels from the overviews."""
     href = planetary_computer.sign(item["assets"]["image"]["href"])
     with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR"), rasterio.open(href) as src:
         x, y = Transformer.from_crs(geo.WGS84, src.crs, always_xy=True).transform(lon, lat)
         win = from_bounds(x - half_m, y - half_m, x + half_m, y + half_m, src.transform)
-        arr = src.read([1, 2, 3], window=win, boundless=True, fill_value=0)
+        shape = None if px is None else (3, px, px)
+        arr = src.read([1, 2, 3], window=win, boundless=True, fill_value=0, out_shape=shape)
     return np.moveaxis(arr, 0, -1)
 
 
@@ -55,11 +57,12 @@ def items_in_box(lon: float, lat: float, half_m: float, year: int) -> list[dict]
     return sorted(d["features"], key=lambda f: f["properties"]["datetime"])
 
 
-def read_mosaic(lon: float, lat: float, year: int, half_m: float) -> np.ndarray | None:
+def read_mosaic(lon: float, lat: float, year: int, half_m: float,
+                px: int | None = None) -> np.ndarray | None:
     """Like read_chip, but fills tile-edge gaps from neighbouring tiles of the same year."""
     out = None
     for item in reversed(items_in_box(lon, lat, half_m, year)):  # newest first
-        arr = read_chip(item, lon, lat, half_m)
+        arr = read_chip(item, lon, lat, half_m, px)
         if out is None:
             out = arr
         else:
