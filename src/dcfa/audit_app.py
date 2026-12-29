@@ -43,6 +43,11 @@ def shown_note(note: str) -> str:
     return "; ".join(p.strip() for p in note.split(";") if p.strip() and not RECORDS.search(p))
 
 
+def needs_second_look(first: str, blind: str) -> bool:
+    """Only differences that can change the main result: data center or not, or a site left out of scoring."""
+    return blind != "not_sure" and blind != first and (first == "cant_tell" or "dc" in (first, blind))
+
+
 class Audit:
     """The audit's state. Sites are known to the page only by their place in the shuffled order."""
 
@@ -58,10 +63,10 @@ class Audit:
     # --- what is left ---------------------------------------------------------
 
     def differs(self) -> list[int]:
-        """Places of the sites where the blind answer and the first label differ. Not sure never differs."""
+        """Places of the sites that come back for a second look."""
         blind = self.data["blind"]
         return [n for n, s in enumerate(self.sites) if s["site_id"] in blind
-                and blind[s["site_id"]]["label"] not in ("not_sure", s["label"])]
+                and needs_second_look(s["label"], blind[s["site_id"]]["label"])]
 
     def stage(self) -> str:
         if not self.data["started"]:
@@ -79,6 +84,7 @@ class Audit:
             out |= {"item": self._item(left[0]), "next": self._item(left[1]) if len(left) > 1 else None}
         elif stage == "closing":
             out["unsure"] = sum(a["label"] == "not_sure" for a in self.data["blind"].values())
+            out["again"] = len(self.differs())
         elif stage in ("second", "done"):
             every = self.differs()
             left = [n for n in every if self.sites[n]["site_id"] not in self.data["final"]]

@@ -47,6 +47,29 @@ rules, and that time is recorded with the answers.
 8. **Agreement** is computed from the blind answers and reported by group: data center, can't tell, low
    confidence, random, the 27 added sites and swept.
 
+## Change made between the two rounds (2026-12-29)
+
+**Rule 4 now covers 23 sites, not 62.** The auditor pressed Start at 18:25:56 UTC, finished the blind round at
+18:44:56 and closed it at 18:47:05. They then asked not to go through all 62 differences. Before any final answer was given,
+the second look was limited to the differences that can change the main result:
+
+- 16 where one side said data center and the other did not;
+- 7 the first labeler had marked `cant_tell`, which decides whether a site is scored at all.
+
+The other 39 are warehouse against something else: 36 first labeled other and 3 first labeled warehouse. The main
+result only asks data center or not, so they cannot change it. They keep the first label with low confidence. The
+secondary three-class table will be given twice, once with the first labels and once with the auditor's answers
+for these 39.
+
+What this change could have been influenced by:
+
+- It was made after the blind answers had been compared with the first labels, so it was not blind to them.
+- It was made before any baseline or model output existed for a test site.
+- Agreement (rule 8) still uses all 135 blind answers.
+
+**Pace.** The blind round took 19 minutes, with a median of 3 seconds per photo. 22 answers came within about 2
+seconds of the one before. 13 of those matched the first label, so they were not looked at twice.
+
 ## How the test will use it
 
 - **The main result uses version 2.** The version 1 result is reported next to it.

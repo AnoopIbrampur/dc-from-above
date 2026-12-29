@@ -65,7 +65,7 @@
   <div class="guide"></div>
   <h2>The rules you are agreeing to</h2>
   <ul>
-    <li>You answer first, without seeing the label already given. Afterwards you see only the ones where the two differ, and your final answer wins.</li>
+    <li>You answer first, without seeing the label already given. Afterwards you see only the differences that can change the main result, and your final answer wins.</li>
     <li>A data center needs at least two of the four signs. Cooling units, generators or a substation right beside the building on the same site count.</li>
     <li>If one building inside the outline is a data center, the whole site counts as one.</li>
     <li>For bare ground or a half-built site, pick not sure unless you can see two signs.</li>
@@ -79,10 +79,10 @@
 </main>
 
 <main id="closing" class="page" hidden>
-  <h1>That was the last photo</h1>
+  <h1>First round done. One short step left.</h1>
   <p>You answered all <span class="total"></span>, <span id="unsure"></span> of them with not sure.</p>
-  <p>Next you will see the sites where your answer differs from the first label. Once you go on, your first answers can no longer be changed.</p>
-  <p><button class="go" id="close">Show the differences</button></p>
+  <p>Next come the <span id="again"></span> photos where the two answers differ in a way that can change the main result. You give a final answer for each. Once you go on, your first answers can no longer be changed.</p>
+  <p><button class="go" id="close">Start the second look</button></p>
   <button class="link undo">Change the last answer</button>
 </main>
 
@@ -200,7 +200,7 @@ function show(s) {
   for (const id of ['intro', 'closing', 'done']) $('#' + id).hidden = s.stage !== id;
   $('#work').hidden = !working;
   $$('.total').forEach(e => e.textContent = s.total);
-  if (s.stage === 'closing') $('#unsure').textContent = s.unsure;
+  if (s.stage === 'closing') { $('#unsure').textContent = s.unsure; $('#again').textContent = s.again; }
   if (s.stage === 'done') $('#undodone').hidden = !s.total;
   if (!working) return;
   signs(false);

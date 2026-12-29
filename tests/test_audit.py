@@ -56,6 +56,15 @@ def test_only_differences_come_back_and_not_sure_is_not_one(a):
     assert a.stage() == "done"
 
 
+@pytest.mark.parametrize("first, blind, again", [
+    ("dc", "other", True), ("warehouse", "dc", True), ("cant_tell", "warehouse", True), ("cant_tell", "dc", True),
+    ("other", "warehouse", False), ("warehouse", "other", False), ("dc", "dc", False), ("dc", "not_sure", False),
+    ("cant_tell", "not_sure", False),
+])
+def test_only_differences_that_can_change_the_main_result_come_back(first, blind, again):
+    assert audit_app.needs_second_look(first, blind) is again
+
+
 def test_a_data_center_needs_two_signs(a):
     with pytest.raises(audit_app.BadAnswer):
         a.answer(0, "dc", ["cooling"])
@@ -100,6 +109,8 @@ B = lambda label, tells=(): {"label": label, "tells": list(tells)}
     ("dc", B("other"), B("not_sure"), "dc", "low", "v1, after a second look"),
     ("dc", B("other"), B("warehouse"), "warehouse", "low", "auditor"),
     ("other", B("dc", ["cooling", "no_docks"]), B("dc", ["cooling", "generators"]), "dc", "low", "auditor"),
+    ("other", B("warehouse"), None, "other", "low", "v1, auditor differed"),
+    ("warehouse", B("other"), None, "warehouse", "low", "v1, auditor differed"),
 ])
 def test_how_a_site_is_settled(first, blind, final, label, confidence, source):
     row = audit_result.settle(site(1, first), blind, final)

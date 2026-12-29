@@ -34,6 +34,8 @@ def settle(first: dict, blind: dict, final: dict | None) -> dict:
         return {**row, "confidence": "low", "source": "v1, auditor not sure"}
     if blind["label"] == first["label"]:
         return {**row, "source": "both"}
+    if not audit_app.needs_second_look(first["label"], blind["label"]):
+        return {**row, "confidence": "low", "source": "v1, auditor differed"}
     if final is None:
         raise NotFinished(f"{first['site_id']} still needs a final answer")
     if final["label"] in ("not_sure", first["label"]):
@@ -74,8 +76,11 @@ def summary(sites: list[dict], answers: dict, settled: dict[str, dict]) -> dict:
     changed = [{"site_id": s["site_id"], "group": s["group"], "first": s["label"],
                 "final": settled[s["site_id"]]["label"]}
                for s in sites if settled[s["site_id"]]["label"] != s["label"]]
+    kept = Counter((s["label"], answers["blind"][s["site_id"]]["label"]) for s in sites
+                   if settled[s["site_id"]]["source"] == "v1, auditor differed")
     return {"started": answers["started"], "blind_closed": answers["blind_closed"], "agreement": groups,
             "changed": changed,
+            "differences_not_reviewed": [{"first": f, "blind": b, "sites": n} for (f, b), n in sorted(kept.items())],
             "review_the_rest": any(c["group"] == "random" and c["first"] == "other" and c["final"] == "dc"
                                    for c in changed)}
 
