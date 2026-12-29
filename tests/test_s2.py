@@ -1,4 +1,8 @@
 import math
+import re
+import threading
+from collections import Counter
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import numpy as np
 import pandas as pd
@@ -50,3 +54,61 @@ def test_the_local_copy_reads_exactly_like_the_file(tmp_path, res):
             got = [f.read(1, window=from_bounds(x0, y0, x1, y1, f.transform), out_shape=shape, boundless=True,
                           fill_value=0) for f in (a, b)]
             assert np.array_equal(*got) and got[0].any()
+
+
+@pytest.fixture
+def flaky(tmp_path):
+    """A local file server that cuts off the first `cuts` answers to each request for pixel data."""
+    data = np.random.default_rng(3).integers(1, 9000, (1024, 1024)).astype("uint16")
+    path = tmp_path / "band.tif"
+    with rasterio.open(path, "w", driver="GTiff", width=1024, height=1024, count=1, dtype="uint16", crs="EPSG:32618",
+                       transform=from_origin(0, 10_240, 10, 10), tiled=True, blockxsize=256, blockysize=256,
+                       compress="deflate") as f:
+        f.write(data, 1)
+    raw, seen, state = path.read_bytes(), Counter(), {"cuts": 0}
+
+    class Handler(BaseHTTPRequestHandler):
+        protocol_version = "HTTP/1.1"
+
+        def log_message(self, *_):
+            pass
+
+        def answer(self, body: bool):
+            m = re.match(r"bytes=(\d+)-(\d+)", self.headers.get("Range", ""))
+            a, b = (int(m[1]), min(int(m[2]), len(raw) - 1)) if m else (0, len(raw) - 1)
+            part = raw[a:b + 1]
+            self.send_response(206 if m else 200)
+            self.send_header("Content-Length", str(len(part)))
+            if m:
+                self.send_header("Content-Range", f"bytes {a}-{b}/{len(raw)}")
+            self.end_headers()
+            if body:
+                seen[a] += 1
+                cut = a > 20_000 and seen[a] <= state["cuts"]
+                self.wfile.write(part[:len(part) // 2] if cut else part)
+                self.close_connection = cut
+
+        def do_HEAD(self):
+            self.answer(False)
+
+        def do_GET(self):
+            self.answer(True)
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{server.server_port}/{tmp_path.name}.tif", data, state
+    server.shutdown()
+
+
+def test_a_cut_off_block_is_read_again_and_matches(flaky):
+    url, data, state = flaky
+    state["cuts"] = 1
+    with s2.local_copy(url, [(0, 0, 10_240, 10_240)], wait=0) as mem, mem.open() as got:
+        assert np.array_equal(got.read(1), data)
+
+
+def test_a_block_that_always_fails_raises(flaky):
+    url, _, state = flaky
+    state["cuts"] = 10**6
+    with pytest.raises(rasterio.errors.RasterioIOError):
+        s2.local_copy(url, [(0, 0, 10_240, 10_240)], wait=0)

@@ -11,6 +11,7 @@ reflectance; it is removed so the series is continuous.
 from __future__ import annotations
 
 import math
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 
@@ -19,6 +20,7 @@ import numpy as np
 import pandas as pd
 import planetary_computer
 import rasterio
+from rasterio.errors import RasterioIOError
 from rasterio.features import geometry_mask
 from rasterio.io import MemoryFile
 from rasterio.windows import Window, from_bounds
@@ -31,6 +33,10 @@ from dcfa.sources import PC_STAC
 BANDS = ("B02", "B03", "B04", "B08", "B11", "B12")
 CLEAR_SCL = (4, 5, 6, 7, 11)  # vegetation, bare soil, water, unclassified, snow
 MAX_SCENE_CLOUD = 60
+BLOCK_TRIES = 5
+# A read that was cut off must not be served again from GDAL's cache, and a silent connection counts as cut off.
+REMOTE = {"GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR", "CPL_VSIL_CURL_NON_CACHED": "/vsicurl/",
+          "GDAL_HTTP_LOW_SPEED_TIME": "60", "GDAL_HTTP_LOW_SPEED_LIMIT": "100"}
 
 
 def months(start: str = prereg.S2_START, end: date | None = None) -> list[str]:
@@ -90,18 +96,34 @@ def needed_blocks(src, boxes: list[tuple]) -> list[Window]:
     return [Window(c * bw, r * bh, min(bw, src.width - c * bw), min(bh, src.height - r * bh)) for r, c in sorted(need)]
 
 
-def local_copy(href: str, boxes: list[tuple]) -> MemoryFile:
+def local_copy(href: str, boxes: list[tuple], wait: float = 2.0) -> MemoryFile:
     """The band as an in-memory file that holds only the needed blocks, each downloaded once.
 
-    Reading site by site from the remote file gives the same pixels but fetches shared blocks many times."""
+    Reading site by site from the remote file gives the same pixels but fetches shared blocks many times.
+    When the host cuts a read off, the file is reopened and only that block is read again; a block that
+    keeps failing raises, so a gap is never filled with zeros."""
     mem = MemoryFile()
-    with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR"), rasterio.open(href) as src:
-        bh, bw = src.block_shapes[0]
-        with mem.open(driver="GTiff", width=src.width, height=src.height, count=1, dtype=src.dtypes[0], crs=src.crs,
-                      transform=src.transform, nodata=src.nodata, tiled=True, blockxsize=bw, blockysize=bh,
-                      sparse_ok=True) as dst:
-            for w in needed_blocks(src, boxes):
-                dst.write(src.read(1, window=w), 1, window=w)
+    with rasterio.Env(**REMOTE):
+        src = rasterio.open(href)
+        try:
+            bh, bw = src.block_shapes[0]
+            with mem.open(driver="GTiff", width=src.width, height=src.height, count=1, dtype=src.dtypes[0],
+                          crs=src.crs, transform=src.transform, nodata=src.nodata, tiled=True, blockxsize=bw,
+                          blockysize=bh, sparse_ok=True) as dst:
+                for w in needed_blocks(src, boxes):
+                    for left in reversed(range(BLOCK_TRIES)):
+                        try:
+                            block = src.read(1, window=w)
+                            break
+                        except RasterioIOError:
+                            if not left:
+                                raise
+                            src.close()
+                            time.sleep(wait * (BLOCK_TRIES - left))
+                            src = rasterio.open(href)
+                    dst.write(block, 1, window=w)
+        finally:
+            src.close()
     return mem
 
 
