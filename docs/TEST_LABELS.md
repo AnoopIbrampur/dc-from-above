@@ -150,3 +150,33 @@ c162dd168b4657547f4770b75bd21ed53267035c01cedffbb16efdbde586771c  data/labels/au
 2abdc76a9fee9a868d952ea8f9bc2d98af281f06556e5bad566b8abccb654589  data/labels/audit_summary.json
 dd7b8783f1dd86fbedfe7778bd06eeb63640854a40f506fe3f3b6e64bfd20e1a  data/labels/self_relabel.csv
 ```
+
+## Construction-start brackets (2026-12-29)
+
+Made by the first labeler under Amendment 5 §2, from NAIP 2016, 2018, 2021, 2023 and 2025. The rules were committed
+(238afc0) before any of these photos was opened. No Sentinel-2 series or model output existed. The auditor has not
+checked them.
+
+- **23 data centers looked at, 14 scored.** The other 9 were already cleared or built in July 2016: T0004, T0015, T0028,
+  T0035, T0037, T0041, T0058, T0068 and T0190.
+- **When the 14 were cleared:** 2 between the 2016 and 2018 photos, 6 between 2018 and 2021, 5 between 2021 and 2023,
+  and 1 between 2023 and 2025.
+- **The brackets are two to three years wide,** so a random guess would often fall inside. The null reference says
+  how often.
+
+Judgment calls that matter:
+
+- **S0001:** the woods were cleared between 2016 and 2018, but in 2021 most of the outline was grass, trees and road. The
+  rule uses the last undisturbed photo, so the bracket is 2021 to 2023. A method that reports the first clearing will miss
+  it.
+- **T0135** has 14 building outlines, and about a third of their area is older buildings that still stand. Half of
+  it is cleared only in the 2025 photo, so the bracket is 2023 to 2025.
+- **T0020** was a gravel lot in 2023, after grading in 2021. It counts as cleared from 2021.
+
+### Hashes (start dates)
+
+```
+e2e55e167809ea86aba1e2830a9753af6a762197d59278d3e477605a4c7feb35  data/labels/start_marks.csv
+9665bda19c5d3dd6865d00518a627b540aff2d14e3354f90019cf5849fef58ee  data/labels/start_photo_dates.csv
+4096f6b00839dab30b13ae776d142692a5360632663ed0b787fc61107d971074  data/labels/start_brackets.csv
+```

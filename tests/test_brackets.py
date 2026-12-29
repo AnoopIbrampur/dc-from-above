@@ -30,3 +30,11 @@ def test_every_final_data_center_has_a_footprint():
     f = b.footprints()
     assert len(f) == 23 and "S0001" in f and "T0019" not in f
     assert all(foot.area > 2_500 for _, foot in f.values())
+
+
+def test_the_committed_brackets_come_from_the_committed_marks(tmp_path):
+    rows = b.build(out=tmp_path / "again.csv")
+    assert (tmp_path / "again.csv").read_text() == b.BRACKETS.read_text()
+    assert {r["site_id"] for r in rows} == set(b.footprints())
+    assert sum(r["scored"] == "yes" for r in rows) == 14
+    assert all("," not in line.split(",", 3)[3] for line in b.MARKS.read_text().splitlines())
