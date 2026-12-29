@@ -3,8 +3,8 @@
 Watching Virginia's data-center boom from above, using only free imagery (NAIP, Sentinel-2,
 Sentinel-1, Landsat via Microsoft Planetary Computer) and public records.
 
-**Status: the model is built and frozen. Its one final test has not been run.** The test labels for Prince
-William and Fairfax are being checked by a person first.
+**Status: the model is built and frozen, and the test labels have been audited. The one final test, on Prince
+William and Fairfax, has not been run.** It will rest on 23 data centers; the plan asked for at least 30.
 
 On the 168 Loudoun training sites, scored on held-out folds:
 
@@ -18,7 +18,8 @@ about 5% of the test sites, so precision will be lower there.
 
 - [docs/PREREGISTRATION.md](docs/PREREGISTRATION.md): the test rules, fixed before any test data was looked at
 - [docs/PHASE3.md](docs/PHASE3.md): the frozen model
-- [docs/TEST_LABELS.md](docs/TEST_LABELS.md): how the test area was labeled
+- [docs/TEST_LABELS.md](docs/TEST_LABELS.md): how the test area was labeled and audited, and how far the audit goes
+- [docs/AMENDMENT_5_DRAFT.md](docs/AMENDMENT_5_DRAFT.md): the last choices, fixed before the test
 - [docs/PHASE1.md](docs/PHASE1.md): finding the ground truth
 
 Companion to [permit-pipeline](https://github.com/AnoopIbrampur/permit-pipeline), which
