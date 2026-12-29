@@ -161,8 +161,8 @@ checked them.
   T0035, T0037, T0041, T0058, T0068 and T0190.
 - **When the 14 were cleared:** 2 between the 2016 and 2018 photos, 6 between 2018 and 2021, 5 between 2021 and 2023,
   and 1 between 2023 and 2025.
-- **The brackets are two to three years wide,** so a random guess would often fall inside. The null reference says
-  how often.
+- **The brackets are wide:** the median covers 29 months. A month picked at random from 2017-01 to 2026-11 falls
+  inside about 25% of the time, so a hit rate has to be read against that.
 
 Judgment calls that matter:
 
