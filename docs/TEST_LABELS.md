@@ -3,9 +3,8 @@
 This is the record that §3.2 and §3.2a of `PREREGISTRATION.md` call for. It was written before
 any baseline or model was run on the test area. Nothing has been run there yet.
 
-**Status: version 1, before the audit.** The user is auditing the labels. Their corrections go in a
-separate column, not over these labels. The test run uses the audited version, which will be
-committed with its own hashes. Nothing runs on the test area before that.
+**Status: audited. The test uses version 2**, described at the end of this page. Everything between here and there
+is the record of version 1 as first written. No model or baseline has been run on the test area.
 
 ## Who labeled, and how
 
@@ -93,4 +92,61 @@ Labels as of commit `cc7662e`:
 dc70ecdc3f587802ec8da99d1d61b2d2611bfca7daa07433bcd2162c757a2178  data/labels/test_sites.csv
 c51bfde2a690025629d4d46fd716797ed6fbebc84e3b3de3ad8bda9792e97e11  data/labels/sweep_objects.csv
 3d1685671b208004ca9805b2b5c749cb9cb916a1b3b7de4c7d4645040a6f6aa4  data/labels/sweep_cells_reviewed.csv
+```
+
+## Version 2: after the audit (2026-12-29)
+
+The user audited 135 sites under Amendment 4: first blind, then a second look at 23 differences.
+
+| label | high | low | total |
+|---|---|---|---|
+| dc | 15 | 7 | 22 |
+| warehouse | 27 | 19 | 46 |
+| other | 321 | 45 | 366 |
+| cant_tell | 0 | 2 | 2 |
+| **total** | 363 | 73 | 436 |
+
+With S0001 from the sweep, the test has **23 data centers. The planned minimum was 30**, so the intervals will be wide.
+
+**What the audit changed:** four labels.
+
+| Site | Version 1 | Version 2 |
+|---|---|---|
+| T0019 | dc | other |
+| T0102 | cant_tell | other |
+| S0003 | cant_tell | other |
+| S0004 | cant_tell | other |
+
+**How far the two labelers agreed before seeing each other's labels:**
+
+| Question | Same | Cohen's kappa |
+|---|---|---|
+| Data center or not | 117 of 133 | 0.59 |
+| Data center, warehouse or something else | 71 of 133 | 0.30 |
+
+Two sites were "not sure" and are left out. First labels of `cant_tell` count as not a data center in the first
+row and as a mismatch in the second.
+
+**How independent the audit was.** It is a weaker check than the four changes suggest:
+
+- Of the 16 blind differences on data center or not, **15 went back to the first label** once it was shown. The
+  exception is T0019.
+- In the blind round the auditor confirmed 15 of the 23 frame sites first labeled `dc`, and S0001. They also called
+  8 other sites data centers: 4 first labeled warehouse and 4 first labeled other. All 8 were reversed in the second look.
+- 3 of those 8 were among the 26 random high-confidence `other` sites. None stayed a data center, so rule 7 did not
+  call for a review of the other 310.
+- The blind round was quick, with a median of 3 seconds per photo.
+- So version 2 still rests mostly on the first labeler's reading of the photos.
+
+**T0033** stays `warehouse`. The auditor chose that blind. The first labeler's own repeat had called it a data center
+(`docs/SELF_RELABEL.md`), so the two disagree about it.
+
+### Hashes (version 2)
+
+```
+7c6e0078e5b79bf095420a771c0ed9fe5d1c56282fed0707f286af7aef5564d0  data/labels/test_sites_v2.csv
+1cecfb98aab641dcfdf80d72f98ed2035991c6df687719a59ebf171badb868ac  data/labels/sweep_objects_v2.csv
+c162dd168b4657547f4770b75bd21ed53267035c01cedffbb16efdbde586771c  data/labels/audit_answers.json
+2abdc76a9fee9a868d952ea8f9bc2d98af281f06556e5bad566b8abccb654589  data/labels/audit_summary.json
+dd7b8783f1dd86fbedfe7778bd06eeb63640854a40f506fe3f3b6e64bfd20e1a  data/labels/self_relabel.csv
 ```

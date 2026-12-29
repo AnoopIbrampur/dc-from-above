@@ -103,3 +103,44 @@ def test_train_tells_cover_training_sites():
     sites = gpd.read_file(tells.LABELS.parents[2] / "data" / "train" / "train_sites.geojson")
     keep = set(sites.site_id[sites.label != "cant_tell"])
     assert {r["site_id"] for r in rows} == keep
+
+
+V2 = ROOT / "data/labels/test_sites_v2.csv"
+SWEEP_V2 = ROOT / "data/labels/sweep_objects_v2.csv"
+SOURCES = {"both", "auditor", "v1, not audited", "v1, auditor not sure", "v1, after a second look", "v1, auditor differed"}
+
+
+def test_version_2_passes_the_same_checks():
+    v1 = {r[0]: r for r in _rows()[1]}
+    with V2.open(newline="") as fh:
+        rows = list(csv.reader(fh))
+    with SWEEP_V2.open(newline="") as fh:
+        swept = list(csv.reader(fh))
+    assert rows[0] == swept[0] == [*HEADER, "source"]
+    assert [r[0] for r in rows[1:]] == list(v1)
+    for _site, label, status, conf, tells, note, source in rows[1:] + swept[1:]:
+        assert label in LABELS and status in STATUSES and conf in CONFIDENCE and source in SOURCES
+        assert "," not in note and tells.isdigit()
+        assert label != "dc" or int(tells) >= 2
+    for r in rows[1:]:
+        if r[6] not in ("auditor",):
+            assert r[1] == v1[r[0]][1], r  # only the auditor's own answer can change a label
+
+
+def test_version_2_is_what_the_answers_give(tmp_path):
+    from dcfa import audit, audit_app, audit_result, audit_views
+
+    out = [tmp_path / n for n in ("v2.csv", "sweep.csv", "summary.json")]
+    audit_result.write(audit_views.sites(), json.loads(audit_app.ANSWERS.read_text()), audit.LABELS, *out)
+    assert out[0].read_text() == V2.read_text() and out[1].read_text() == SWEEP_V2.read_text()
+
+
+def test_recorded_label_hashes_match_the_files():
+    import hashlib
+    import re
+
+    doc = (ROOT / "docs/TEST_LABELS.md").read_text()
+    pairs = re.findall(r"^([0-9a-f]{64})  (\S+)$", doc, flags=re.M)
+    assert len(pairs) == 8
+    for digest, name in pairs:
+        assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest, name

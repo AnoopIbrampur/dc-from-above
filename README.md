@@ -11,7 +11,7 @@ On the 168 Loudoun training sites, scored on held-out folds:
 | | Data center F1 | Precision | Recall |
 |---|---|---|---|
 | Model (aerial photo embedding plus Sentinel-2 history) | 0.864 | 0.843 | 0.886 |
-| Baseline | 0.685 | 0.593 | 0.810 |
+| Baseline | 0.684 | 0.593 | 0.810 |
 
 These are training-county scores, not the final result. About half of the Loudoun sites are data centers, against
 about 5% of the test sites, so precision will be lower there.

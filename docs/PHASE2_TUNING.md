@@ -26,7 +26,7 @@ There are 168 sites: 79 DC (42 built, 37 under construction) and 89 not DC (65 o
 
 | | F1 | precision | recall | TP | FP | FN |
 |---|---|---|---|---|---|---|
-| **Out-of-fold** (tune on 4 folds, score the 5th, pooled) | **0.685** | 0.593 | 0.810 | 64 | 44 | 15 |
+| **Out-of-fold** (tune on 4 folds, score the 5th, pooled) | **0.684** | 0.593 | 0.810 | 64 | 44 | 15 |
 | In-sample (all sites, the selection objective) | 0.731 | 0.610 | 0.911 | 72 | 46 | 7 |
 | *Context: call every site DC* | 0.640 | 0.470 | 1.000 | 79 | 89 | 0 |
 
@@ -116,3 +116,6 @@ There are 168 sites: 79 DC (42 built, 37 under construction) and 89 not DC (65 o
 - The test run happens once, after:
   - the audited labels are committed with new hashes;
   - the Phase 3 model is frozen.
+
+**Correction, 2026-12-29:** the out-of-fold F1 is 128 / 187 = 0.6845. This page and `PHASE3.md` first printed 0.685,
+which was rounded twice. No score or threshold changed. Amendment 3 still shows 0.685, as adopted.

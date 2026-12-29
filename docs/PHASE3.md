@@ -40,7 +40,7 @@ The single test run still waits on the audited test labels.
 |---|---|---|---|---|---|---|
 | **Model, nested held-out** (choice and threshold picked inside each outer fold) | **0.864** | 0.843 | 0.886 | 70 | 13 | 9 |
 | Model, held-out but chosen on the same folds (optimistic) | 0.871 | 0.845 | 0.899 | 71 | 13 | 8 |
-| **Baseline, held-out** (Phase 2) | **0.685** | 0.593 | 0.810 | 64 | 44 | 15 |
+| **Baseline, held-out** (Phase 2) | **0.684** | 0.593 | 0.810 | 64 | 44 | 15 |
 
 - **Like-for-like comparison:** the nested model row against the baseline row. Both choose their settings without seeing the fold they are scored on.
 - **Paired, site by site (descriptive only):**

@@ -1,4 +1,6 @@
-# Amendment 4 (draft, 2026-12-29): how the audit of the test labels works
+# Amendment 4: how the audit of the test labels works
+
+**Adopted 2026-12-29 at 18:25:56 UTC** (see `PREREGISTRATION.md`). Kept below as drafted, with one dated change.
 
 **State when written:** no baseline or model output exists for any test-area site. No audit answer has
 been given. This draft is adopted when the auditor presses "Start" on the audit page, which shows these

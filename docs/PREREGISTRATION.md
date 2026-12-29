@@ -456,3 +456,31 @@ hashed as well.
   - Sites are assigned by a single point, so no site is ever split across folds, and 5 km
     blocks are the stricter choice.
   - This is disclosed here, not changed.
+
+### Amendment 4 (adopted 2026-12-29, before any test-area output existed)
+
+Adopted by the user by pressing "Start" on the audit page at 18:25:56 UTC, as drafted in
+`docs/AMENDMENT_4_DRAFT.md` (commit af32441). The draft holds the full text. In short:
+
+1. **The audit is blind first.** 135 sites came in a random order with no ID, label or note: the 99 of the first
+   packet, 27 high-confidence sites added after the labeler's own repeat, and 9 swept objects outside the frame.
+2. **A data center needs two tells**, as in §3.3. Equipment right beside the building on the same site counts.
+   Bare or half-built ground is "not sure" unless two tells show.
+3. **Mixed sites** are data centers if any building inside the outline is one. For point sites, that means
+   buildings within 150 m.
+4. **Differences got a second look** with both labels shown, and the auditor's final answer decides.
+5. **Not sure keeps the first label**, with low confidence. Sites where the two answers differed also end as low
+   confidence.
+6. **Version 1 is never edited.** The settled labels are `data/labels/test_sites_v2.csv` and
+   `data/labels/sweep_objects_v2.csv`.
+7. **The 310 unaudited sites**, all high-confidence `other`, are reviewed only if one of the 26 random sites with
+   that label ends as a data center. None did.
+8. **The main test result uses version 2.** Version 1 is reported beside it.
+
+**Changed the same day, after the blind round closed (18:47:05 UTC) and before any final answer (commit
+648ccac):** rule 4 was cut from all 62 differences to the 23 that can change the main result, at the auditor's
+request. The other 39 are warehouse against something else. They keep the first label with low confidence, and the
+three-class table is given both ways. This change was made after the blind answers had been compared with the
+first labels.
+
+The outcome is in `docs/TEST_LABELS.md`.
