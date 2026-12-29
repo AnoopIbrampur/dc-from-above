@@ -1,0 +1,64 @@
+# Amendment 5 (draft, 2026-12-29): the choices the final test still leaves open
+
+**State when written:** the audited labels (version 2) are committed. No chip, embedding, Sentinel-2 series,
+baseline output or model output exists for any test-area site, and no start-date photo has been opened. The
+construction-start labels are made under section 2 below. The rest is adopted when the user approves the test run.
+
+Nothing here changes a threshold, a weight, a metric or the rule for "model beats baseline".
+
+## 1. Sites and weights
+
+- **Sites run:** the 436 frame sites plus S0001. **Sites scored:** those not labeled `cant_tell`; the number left
+  out is reported.
+- **Primary result, as registered (§3.2a, §7):** version 2 labels, frame sites with weight 1, and S0001 with
+  weight 2,007 / 40 = 50.175.
+- **What that means:** S0001 alone carries about 70% of the data center weight (50.175 of 72.175).
+  - A stratum with one site never changes in a stratified bootstrap, so the interval does not show how much the
+    result depends on it.
+  - Swept sites that are not data centers do not join the test, so S0001 can raise precision with no matching
+    false alarms.
+  - **The frame-only result is therefore always reported right next to the primary one**, whichever looks better.
+- **Also reported:** version 1 labels; high-confidence labels only; and a version without T0019.
+- **T0019 and T0020** are two points beside one campus. Amendment 4 asked for a version that counts the campus
+  once. The audit left T0020 as a data center and made T0019 `other`, so that version drops T0019 and keeps
+  T0020, under both label versions. The primary result keeps both sites.
+- **Point sites:** Sentinel-2 is read over a 60 m-radius disc (Amendment 2). Photo chips stay centred on the point.
+
+## 2. Construction start (§7), fixed before any of these photos was opened
+
+- **Labeler:** Claude, who also made the first labels. The auditor has not checked these dates.
+- **Sites:** the 22 frame sites labeled `dc` in version 2, and S0001.
+- **Photos:** NAIP 2016, 2018, 2021, 2023 and 2025. NAIP 2014 is used only where 2016 is missing or unreadable.
+- **The 2025 footprint** is the site's building outlines in `frame_buildings.geojson`. For T0020 it is the buildings
+  seen within 150 m of the point. For S0001 it is its drawn outline.
+- **Cleared** means that at least half of that footprint is graded or bare soil, a building pad, or the same
+  building that stands there in 2025, finished or not.
+- **Undisturbed** is everything else: woods, fields, car parks, and older buildings that were later replaced.
+- **Bracket:** from the last undisturbed photo before the final run of cleared photos (exclusive) to the first
+  photo of that run (inclusive), using the acquisition date of the tile over the site.
+- **Not scored, but counted:** sites already cleared in the first photo, whose bracket ends before 2017-01, and sites
+  where less than half is cleared even in 2025.
+- **Months:** a predicted month is a hit if any day of it lies inside the bracket. The miss is the number of months
+  to the nearest bracket month.
+- **Predicted month:** the model's start month for sites it calls DC, and the baseline's clearing month for sites it
+  calls DC. No prediction is a miss for the hit rate and is left out of the miss in months. Coverage is given
+  beside both.
+- **Null reference:** for each scored site, the bracket months between 2017-01 and 2026-11 divided by 119, averaged.
+
+## 3. The three-class table
+
+Neither method ever predicts `warehouse`. A site not called DC is counted as `other`, so the warehouse column is
+empty. Warehouse precision and F1 are set to 0, and macro-F1 includes that 0. The table is given twice: with
+the version 2 labels, and with the auditor's blind answers for the 39 warehouse or other differences that were
+not reviewed.
+
+## 4. How the run works
+
+- The Sentinel-2 download is part of the test run. It does not start before the user approves the run.
+- Both methods are applied once. Their outputs go into one file, whose hash is recorded. The runner refuses to
+  overwrite it. All scores are computed from that file.
+- If a code error forces a second run, both results are reported with the fix (§9).
+- If a site has no NAIP 2025 chip, the most recent earlier year is used and flagged (Amendment 3 §2). Coverage is
+  checked from the photo catalogue before the run.
+- F1 intervals and the paired difference use 2,000 stratified resamples, seed 20261214. A resample with no DC
+  predicted and none present counts as F1 = 0.
