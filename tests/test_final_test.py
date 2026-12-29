@@ -8,7 +8,7 @@ import pandas as pd
 import pytest
 from shapely.geometry import Point, box
 
-from dcfa import baseline, brackets, final_test, geo, model
+from dcfa import baseline, brackets, final_test, geo, model, s2_series
 
 
 def test_nothing_runs_before_amendment_5_is_adopted():
@@ -119,7 +119,7 @@ def test_every_registered_score_comes_out_on_made_up_calls():
                          "probe_cooling_rows_score": made_up})
     rows = [{"site_id": "T0004", "after": "2018-07-10", "by": "2021-06-01", "scored": "yes"},
             {"site_id": "T0015", "after": "", "by": "2016-06-01", "scored": "no: cleared before the first photo"}]
-    out = final_test.score(pred, labels, rows, {"cooling_rows": 0.2}, final_test.with_auditor_classes(labels["v2"]))
+    out = final_test.score(pred, labels, rows, {"cooling_rows": 0.2}, final_test.with_auditor_classes(labels["v2"]), rows * 2)
     assert out["left_out_cant_tell"] == {"v2": 2, "v1": 3}
     assert (out["v2|all|weighted"]["n_sites"], out["v2|all|weighted"]["n_dc"]) == (435, 23)
     assert out["v2|all|weighted"]["dc_weight"] == 72.175
@@ -129,6 +129,22 @@ def test_every_registered_score_comes_out_on_made_up_calls():
     a, b = (out["three_class"][f"{k}|model|frame_only"]["matrix"] for k in ("version_2", "auditor_classes"))
     assert sum(b["warehouse"].values()) - sum(a["warehouse"].values()) == 35 - 3
     assert out["construction_start"]["model|all"]["sites"] == 1 and len(out["brackets_not_scored"]) == 1
+    assert out["construction_start_lots_undisturbed"]["baseline|all"]["sites"] == 2
+
+
+def test_a_failed_download_leaves_no_month_behind_and_stops_the_run(tmp_path, monkeypatch):
+    def broken(month, sites):
+        raise OSError("read failed")
+
+    monkeypatch.setattr(s2_series, "OUT_ROOT", tmp_path)
+    monkeypatch.setattr(s2_series, "month_table", broken)
+    monkeypatch.setattr(s2_series.time, "sleep", lambda s: None)
+    sites = gpd.GeoDataFrame({"site_id": ["P"]}, geometry=[Point(-77.5, 38.8)], crs=geo.WGS84)
+    sites.to_file(tmp_path / "s.geojson", driver="GeoJSON")
+    s2_series.run(tmp_path / "s.geojson", "t", ["2020-01"])
+    assert list((tmp_path / "t").iterdir()) == []
+    with pytest.raises(ValueError, match="month files missing"):
+        final_test.apply(sites, "t", tmp_path / "e.npz", allow_test=True)
 
 
 def test_a_made_up_area_split_is_not_needed_for_polygons():

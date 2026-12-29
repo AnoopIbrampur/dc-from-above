@@ -171,7 +171,12 @@ Judgment calls that matter:
   it.
 - **T0135** has 14 building outlines, and about a third of their area is older buildings that still stand. Half of
   it is cleared only in the 2025 photo, so the bracket is 2023 to 2025.
-- **T0020** was a gravel lot in 2023, after grading in 2021. It counts as cleared from 2021.
+- **T0020 and T0056 depend on how a construction gravel lot is read.** The rule lists car parks as undisturbed. Both
+  sites had a gravel lot with parked cars, on ground already graded for the same project, and I counted it as cleared.
+  - T0020, 2023 photo: counted as cleared, the bracket is 2018 to 2021. Read as a car park, it is 2023 to 2025.
+  - T0056, 2021 photo: counted as cleared (one hall plus the lot, about 60% of the footprint), the bracket is 2016 to
+    2018. Read as a car park, it is 2021 to 2023.
+  - Every timing score will be given both ways. The second set of brackets is in `start_brackets_lots.csv`.
 
 ### Hashes (start dates)
 
@@ -179,4 +184,5 @@ Judgment calls that matter:
 e2e55e167809ea86aba1e2830a9753af6a762197d59278d3e477605a4c7feb35  data/labels/start_marks.csv
 9665bda19c5d3dd6865d00518a627b540aff2d14e3354f90019cf5849fef58ee  data/labels/start_photo_dates.csv
 4096f6b00839dab30b13ae776d142692a5360632663ed0b787fc61107d971074  data/labels/start_brackets.csv
+af0637e4860d22548465e2f03e1091d1d07e2491469f27d864c3e0451c978065  data/labels/start_brackets_lots.csv
 ```

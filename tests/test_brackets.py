@@ -35,6 +35,9 @@ def test_every_final_data_center_has_a_footprint():
 def test_the_committed_brackets_come_from_the_committed_marks(tmp_path):
     rows = b.build(out=tmp_path / "again.csv")
     assert (tmp_path / "again.csv").read_text() == b.BRACKETS.read_text()
+    lots = b.build(out=tmp_path / "lots.csv", lots_undisturbed=True)
+    assert (tmp_path / "lots.csv").read_text() == b.BRACKETS_LOTS.read_text()
+    assert [r["site_id"] for r, s in zip(rows, lots, strict=True) if r != s] == ["T0020", "T0056"]
     assert {r["site_id"] for r in rows} == set(b.footprints())
     assert sum(r["scored"] == "yes" for r in rows) == 14
     assert all("," not in line.split(",", 3)[3] for line in b.MARKS.read_text().splitlines())

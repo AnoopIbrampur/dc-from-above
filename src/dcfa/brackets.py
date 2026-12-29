@@ -26,6 +26,9 @@ YEARS = (2016, 2018, 2021, 2023, 2025)
 MARKS = geo.ROOT / "data" / "labels" / "start_marks.csv"
 DATES = geo.ROOT / "data" / "labels" / "start_photo_dates.csv"
 BRACKETS = geo.ROOT / "data" / "labels" / "start_brackets.csv"
+BRACKETS_LOTS = BRACKETS.with_name("start_brackets_lots.csv")
+# "cleared" only because a construction gravel lot counts as graded ground; read as a car park it would not
+LOT_MARKS = {("T0020", "2023"), ("T0056", "2021")}
 PHOTO_DIR = geo.ROOT / "data" / "cache" / "start_photos"
 STATES = ("cleared", "undisturbed", "unreadable")
 MARGIN_M = 60
@@ -125,7 +128,8 @@ def null_hit_rate(inside: list[str]) -> float:
     return len(set(inside) & set(window)) / len(window)
 
 
-def build(marks: Path = MARKS, dates: Path = DATES, out: Path = BRACKETS) -> list[dict]:
+def build(marks: Path = MARKS, dates: Path = DATES, out: Path = BRACKETS, lots_undisturbed: bool = False) -> list[dict]:
+    """The bracket table. With `lots_undisturbed`, the marks in LOT_MARKS are read the other way."""
     with dates.open(newline="") as fh:
         when = {(r["site_id"], r["year"]): r["date"] for r in csv.DictReader(fh)}
     by_site: dict[str, list[tuple[str, str]]] = {}
@@ -133,7 +137,9 @@ def build(marks: Path = MARKS, dates: Path = DATES, out: Path = BRACKETS) -> lis
         for r in csv.DictReader(fh):
             if r["state"] not in STATES:
                 raise ValueError(f"unknown state: {r}")
-            by_site.setdefault(r["site_id"], []).append((when[r["site_id"], r["year"]], r["state"]))
+            key = (r["site_id"], r["year"])
+            state = "undisturbed" if lots_undisturbed and key in LOT_MARKS else r["state"]
+            by_site.setdefault(r["site_id"], []).append((when[key], state))
     rows = [{"site_id": i, **bracket(m)} for i, m in by_site.items()]
     with out.open("w", newline="") as fh:
         w = csv.DictWriter(fh, ["site_id", "after", "by", "scored"], lineterminator="\n")
@@ -146,6 +152,7 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["photos"]:
         photos()
     elif sys.argv[1:] == ["build"]:
+        build(out=BRACKETS_LOTS, lots_undisturbed=True)
         print(json.dumps(build(), indent=1))
     else:
         print(__doc__)

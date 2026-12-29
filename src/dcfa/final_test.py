@@ -133,6 +133,7 @@ def apply(sites: gpd.GeoDataFrame, tag: str, emb_path: Path, allow_test: bool = 
     """Both frozen methods on the same sites, one row per site."""
     if not allow_test:
         baseline.check_train_only(sites)
+    baseline.window_months(tag)  # every month must be on disk before anything is computed
     missing = set(sites.site_id) - set(s2_series.load(tag).site_id)
     if missing:
         raise ValueError(f"sites with no Sentinel-2 series: {sorted(missing)}")
@@ -153,7 +154,7 @@ def save_once(pred: pd.DataFrame, folder: Path = OUT_DIR) -> dict:
     folder.mkdir(parents=True, exist_ok=True)
     pred.to_csv(path, index=False)
     manifest = {"predictions.csv": model.sha256(path), "sites": len(pred),
-                "labels": {f.name: model.sha256(f) for f in (audit.LABELS, audit_result.V2, brackets.BRACKETS)},
+                "labels": {f.name: model.sha256(f) for f in (audit.LABELS, audit_result.V2, brackets.BRACKETS, brackets.BRACKETS_LOTS)},
                 "head.pkl": model.sha256(model.OUT_DIR / "head.pkl"),
                 "thresholds.json": model.sha256(baseline.OUT_DIR / "thresholds.json"),
                 "chips_not_2025": pred.site_id[pred.chip_year != model.MODEL_YEAR].tolist()}
@@ -263,7 +264,8 @@ def timing(rows: list[dict], month: dict[str, str]) -> dict:
 
 
 def score(pred: pd.DataFrame, labels: dict[str, pd.DataFrame], bracket_rows: list[dict],
-          probe_thresholds: dict[str, float] | None = None, auditor: pd.DataFrame | None = None) -> dict:
+          probe_thresholds: dict[str, float] | None = None, auditor: pd.DataFrame | None = None,
+          lot_rows: list[dict] | None = None) -> dict:
     pred = pred.set_index("site_id")
     flag = {m: pred[f"{m}_dc"].astype(str).eq("True") for m in ("model", "baseline")}
     out: dict = {"left_out_cant_tell": {v: int((t.label == "cant_tell").sum()) for v, t in labels.items()}}
@@ -292,11 +294,16 @@ def score(pred: pd.DataFrame, labels: dict[str, pd.DataFrame], bracket_rows: lis
                    main.weight.to_numpy(), main.stratum.to_numpy())
         for k, cut in (probe_thresholds or {}).items()}
     conf = labels["v2"].set_index("site_id").confidence
-    scored = [r for r in bracket_rows if r["scored"] == "yes"]
-    out["construction_start"] = {
-        f"{m}|{c}": timing([r for r in scored if c == "all" or conf[r["site_id"]] == c],
-                           pred[f"{m}_month"].to_dict())
-        for m in ("model", "baseline") for c in ("all", "high", "low")}
+
+    def starts(rows: list[dict]) -> dict:
+        scored = [r for r in rows if r["scored"] == "yes"]
+        return {f"{m}|{c}": timing([r for r in scored if c == "all" or conf[r["site_id"]] == c],
+                                   pred[f"{m}_month"].to_dict())
+                for m in ("model", "baseline") for c in ("all", "high", "low")}
+
+    out["construction_start"] = starts(bracket_rows)
+    if lot_rows is not None:
+        out["construction_start_lots_undisturbed"] = starts(lot_rows)
     out["brackets_not_scored"] = [r["site_id"] + ": " + r["scored"][4:] for r in bracket_rows if r["scored"] != "yes"]
     return out
 
@@ -316,12 +323,11 @@ def main(cmd: str) -> None:
         pred = apply(chip_sites(), TAG, model.DERIVED / "embeddings_test.npz", allow_test=True)
         print(json.dumps(save_once(pred), indent=1))
     elif cmd == "score":
-        with brackets.BRACKETS.open(newline="") as fh:
-            rows = list(csv.DictReader(fh))
+        rows, lots = ([*csv.DictReader(f.open(newline=""))] for f in (brackets.BRACKETS, brackets.BRACKETS_LOTS))
         frozen = json.loads((model.OUT_DIR / "freeze.json").read_text())
         cut = {p["tell"]: p["dc_threshold"] for p in frozen["probes"] if p["built"]}
         labels = {v: load_labels(v) for v in ("v2", "v1")}
-        out = score(load_predictions(), labels, rows, cut, with_auditor_classes(labels["v2"]))
+        out = score(load_predictions(), labels, rows, cut, with_auditor_classes(labels["v2"]), lots)
         (OUT_DIR / "scores.json").write_text(json.dumps(out, indent=1) + "\n")
         print(json.dumps({k: out[k] for k in ("v2|all|weighted", "v2|all|frame_only")}, indent=1))
     else:

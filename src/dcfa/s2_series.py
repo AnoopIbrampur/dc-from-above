@@ -42,12 +42,14 @@ def run(sites_path: Path, tag: str, months: list[str] | None = None) -> pd.DataF
         t = time.time()
         for attempt in range(3):
             try:
-                month_table(m, sites).to_parquet(path)
+                part = path.with_suffix(".part")  # a half-written month must not look finished
+                month_table(m, sites).to_parquet(part)
+                part.replace(path)
+                print(f"{m} done in {time.time() - t:.0f}s", flush=True)
                 break
             except Exception as e:  # noqa: BLE001 - network hiccups; retry then move on
                 print(f"{m} attempt {attempt + 1} failed: {e}", flush=True)
-                time.sleep(5)
-        print(f"{m} done in {time.time() - t:.0f}s", flush=True)
+                time.sleep(5 * 6**attempt)
     return load(tag)
 
 

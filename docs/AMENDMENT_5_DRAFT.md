@@ -38,6 +38,9 @@ Nothing here changes a threshold, a weight, a metric or the rule for "model beat
   photo of that run (inclusive), using the acquisition date of the tile over the site.
 - **Not scored, but counted:** sites already cleared in the first photo, whose bracket ends before 2017-01, and sites
   where less than half is cleared even in 2025.
+- **Added after the start dates were labeled, before any prediction existed:** at T0020 (2023) and T0056 (2021) the
+  answer depends on whether a construction gravel lot counts as graded ground or as a car park. The main brackets
+  count it as graded ground. Every timing score is also given with it read as a car park.
 - **Months:** a predicted month is a hit if any day of it lies inside the bracket. The miss is the number of months
   to the nearest bracket month.
 - **Predicted month:** the model's start month for sites it calls DC, and the baseline's clearing month for sites it
@@ -55,6 +58,8 @@ not reviewed.
 ## 4. How the run works
 
 - The Sentinel-2 download is part of the test run. It does not start before the user approves the run.
+- It can be stopped and continued: finished months are kept, a month that fails is not saved, and nothing is
+  computed until all 119 months are there.
 - Both methods are applied once. Their outputs go into one file, whose hash is recorded. The runner refuses to
   overwrite it. All scores are computed from that file.
 - If a code error forces a second run, both results are reported with the fix (§9).
