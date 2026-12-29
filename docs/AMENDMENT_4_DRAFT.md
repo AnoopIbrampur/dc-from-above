@@ -1,0 +1,60 @@
+# Amendment 4 (draft, 2026-12-29): how the audit of the test labels works
+
+**State when written:** no baseline or model output exists for any test-area site. No audit answer has
+been given. This draft is adopted when the auditor presses "Start" on the audit page, which shows these
+rules, and that time is recorded with the answers.
+
+## Why the audit packet changes
+
+- **The most heavily weighted label was not in it.** The packet was drawn from the frame only, so the one
+  swept data center (S0001, weight 50.2) was never up for audit. The packet's own rule (every `dc`,
+  `cant_tell` or low-confidence label) now covers swept objects outside the frame too.
+- **Some photos could not be judged.** T0019 and T0020 are points on a road, shown 80 m across. 24 sites were
+  wider than their photo. Every site now also has a whole-site view.
+- **NAIP 2023** is shown as context, as §3.3 asks. The first pass skipped it.
+- **The packet showed the labels.** The audit is now blind first.
+
+## The rules
+
+1. **Blind first.** Sites come in a random order (seed 20261214) with no ID, label, note, group or DEQ record.
+   The auditor picks data center, warehouse, something else, or not sure.
+2. **Data center needs two tells**, as in §3.3. The auditor ticks the ones they see.
+3. **Mixed sites.** A site is a data center if any building inside the outline meets the two-tell rule. The first
+   pass worked this way. For the two point sites, the buildings that count are those within 150 m of the point,
+   the same distance §3.1 uses.
+4. **Second look.** Only the sites where the two answers differ come back, with both labels and the first note
+   shown. The auditor's final answer replaces the first label.
+5. **Not sure keeps the first label**, with its confidence set to low. It does not turn a site into `cant_tell`,
+   because that would drop it from the scoring.
+6. **Files.** `test_sites.csv` (version 1) is never edited. The result is `test_sites_v2.csv`, held to the same
+   checks. An audited swept object that ends as a data center joins the sweep stratum with weight 50.2, and one
+   that ends as anything else leaves it.
+7. **If any of the 30 random sites ends as a data center,** the auditor also reviews the other 337
+   high-confidence sites before the test run. Even 0 of 30 leaves room for an error rate of about 10%, and the
+   result will say so.
+8. **Agreement** is computed from the blind answers and reported by group: data center, can't tell, low
+   confidence, random and swept.
+
+## How the test will use it
+
+- **The main result uses version 2.** The version 1 result is reported next to it.
+- **T0019 and T0020** are 128 m apart beside one campus, so the frame counts that campus twice. The main result
+  keeps both, as the frame rule says. A second version counts them once.
+
+## The labeler's own repeat (§3.3)
+
+The 44 sites in `self_relabel_ids.csv` have been due since 2026-12-21. They are labeled again by the first
+labeler (Claude), shuffled and with IDs hidden, and committed before the agreement is computed.
+
+## What each side had already seen
+
+- The repository is public and its old audit packet lists the first labels. The auditor was told in chat that
+  T0020 was labeled a data center and that its photo showed a road.
+- Before repeating the 44, the labeler had read the first labels of some of them again while preparing this
+  audit. Those sites are named with the result, and the agreement is given with and without them.
+
+## Still needed before the test run
+
+- The construction-start brackets of §7 were never labeled. They are made once the list of data centers is
+  final, still before any output exists.
+- The test run needs its own go-ahead.
