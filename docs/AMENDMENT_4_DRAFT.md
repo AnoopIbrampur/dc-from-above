@@ -9,6 +9,10 @@ rules, and that time is recorded with the answers.
 - **The most heavily weighted label was not in it.** The packet was drawn from the frame only, so the one
   swept data center (S0001, weight 50.2) was never up for audit. The packet's own rule (every `dc`,
   `cant_tell` or low-confidence label) now covers swept objects outside the frame too.
+- **27 more high-confidence sites joined the audit.** The labeler's own repeat (below) disagreed with a
+  high-confidence label that the packet had left out, so every unaudited site of that kind is now included. The
+  auditor should not be primed, so the kind is named only in `docs/SELF_RELABEL.md`, to be read after the audit.
+  That makes 135 sites: 99 from the packet, 27 added here and 9 swept objects.
 - **Some photos could not be judged.** T0019 and T0020 are points on a road, shown 80 m across. 24 sites were
   wider than their photo. Every site now also has a whole-site view.
 - **NAIP 2023** is shown as context, as §3.3 asks. The first pass skipped it.
@@ -31,11 +35,11 @@ rules, and that time is recorded with the answers.
 6. **Files.** `test_sites.csv` (version 1) is never edited. The result is `test_sites_v2.csv`, held to the same
    checks. An audited swept object that ends as a data center joins the sweep stratum with weight 50.2, and one
    that ends as anything else leaves it.
-7. **If any of the 30 random sites ends as a data center,** the auditor also reviews the other 337
+7. **If any of the 30 random sites ends as a data center,** the auditor also reviews the other 310
    high-confidence sites before the test run. Even 0 of 30 leaves room for an error rate of about 10%, and the
    result will say so.
 8. **Agreement** is computed from the blind answers and reported by group: data center, can't tell, low
-   confidence, random and swept.
+   confidence, random, the 27 added sites and swept.
 
 ## How the test will use it
 
@@ -47,6 +51,9 @@ rules, and that time is recorded with the answers.
 
 The 44 sites in `self_relabel_ids.csv` have been due since 2026-12-21. They are labeled again by the first
 labeler (Claude), shuffled and with IDs hidden, and committed before the agreement is computed.
+
+**Done 2026-12-29:** 41 of 44 the same, kappa 0.78 (38 of 41 and 0.75 without the three sites whose first label
+had been seen again). The three differences are all in the audit. Details are in `docs/SELF_RELABEL.md`.
 
 ## What each side had already seen
 

@@ -3,11 +3,23 @@
 Watching Virginia's data-center boom from above, using only free imagery (NAIP, Sentinel-2,
 Sentinel-1, Landsat via Microsoft Planetary Computer) and public records.
 
-**Status: Phase 1 (ground truth) done; see [docs/PHASE1.md](docs/PHASE1.md).** 8 of 46 DEQ
-generator sites located and photo-confirmed; the preregistered test frame misses 99% of
-Loudoun data centers permitted since 2021, so it needs an amendment before labeling. No model
-results yet. The test rules are fixed in advance in
-[docs/PREREGISTRATION.md](docs/PREREGISTRATION.md), before any test data is looked at.
+**Status: the model is built and frozen. Its one final test has not been run.** The test labels for Prince
+William and Fairfax are being checked by a person first.
+
+On the 168 Loudoun training sites, scored on held-out folds:
+
+| | Data center F1 | Precision | Recall |
+|---|---|---|---|
+| Model (aerial photo embedding plus Sentinel-2 history) | 0.864 | 0.843 | 0.886 |
+| Baseline | 0.685 | 0.593 | 0.810 |
+
+These are training-county scores, not the final result. About half of the Loudoun sites are data centers, against
+about 5% of the test sites, so precision will be lower there.
+
+- [docs/PREREGISTRATION.md](docs/PREREGISTRATION.md): the test rules, fixed before any test data was looked at
+- [docs/PHASE3.md](docs/PHASE3.md): the frozen model
+- [docs/TEST_LABELS.md](docs/TEST_LABELS.md): how the test area was labeled
+- [docs/PHASE1.md](docs/PHASE1.md): finding the ground truth
 
 Companion to [permit-pipeline](https://github.com/AnoopIbrampur/permit-pipeline), which
 extracts backup-generator records from Virginia DEQ air permits.

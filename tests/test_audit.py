@@ -141,9 +141,10 @@ def test_kappa_by_hand():
 def test_the_real_list_covers_the_packet_and_the_swept_sites():
     rows = audit_views.sites()
     ids = [r["site_id"] for r in rows]
-    assert len(ids) == len(set(ids)) == 108
+    assert len(ids) == len(set(ids)) == 135
     assert [r["site_id"] for r in audit_views.sites()] == ids  # same order every time
     assert sum(r["group"] == "swept" for r in rows) == 9
+    assert sum(r["group"] == "warehouse" for r in rows) == 27
     first = next(r for r in rows if r["site_id"] == "S0001")
     assert first["label"] == "dc" and first["kind"] == "outline"
 

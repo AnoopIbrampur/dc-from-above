@@ -41,16 +41,25 @@ def swept_out_of_frame() -> list[dict]:
     return [{**r, "site_id": f"S{i:04d}"} for i, r in enumerate(rows, 1)]
 
 
+def unaudited_warehouses() -> list[dict]:
+    """High-confidence warehouses the packet left out. The repeat labels found a miss there (SELF_RELABEL.md)."""
+    with audit.AUDIT_CSV.open(newline="") as fh:
+        packet = {r["site_id"] for r in csv.DictReader(fh)}
+    with audit.LABELS.open(newline="") as fh:
+        return [r for r in csv.DictReader(fh) if r["label"] == "warehouse" and r["site_id"] not in packet]
+
+
 def sites() -> list[dict]:
     """Every site to audit: id, group, first label, note, outline in UTM, and how the outline is drawn."""
     frame = gpd.read_file(audit.FRAME).to_crs(geo.UTM).set_index("site_id")
     out = []
     with audit.AUDIT_CSV.open(newline="") as fh:
-        for r in csv.DictReader(fh):
-            g = frame.loc[r["site_id"], "geometry"]
-            point = g.geom_type == "Point"
-            out.append({**r, "group": r["why"], "kind": "point" if point else "outline",
-                        "geom": g.buffer(POINT_RADIUS_M) if point else g})
+        rows = [{**r, "group": r["why"]} for r in csv.DictReader(fh)]
+    rows += [{**r, "group": "warehouse"} for r in unaudited_warehouses()]
+    for r in rows:
+        g = frame.loc[r["site_id"], "geometry"]
+        point = g.geom_type == "Point"
+        out.append({**r, "kind": "point" if point else "outline", "geom": g.buffer(POINT_RADIUS_M) if point else g})
     drawn = gpd.read_file(SWEEP_DC).to_crs(geo.UTM).set_index("site_id").geometry
     for r in swept_out_of_frame():
         known = r["site_id"] in drawn.index

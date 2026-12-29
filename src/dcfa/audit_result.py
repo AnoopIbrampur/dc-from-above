@@ -64,7 +64,7 @@ def kappa(pairs: list[tuple[str, str]]) -> float | None:
 def summary(sites: list[dict], answers: dict, settled: dict[str, dict]) -> dict:
     """Agreement from the blind answers, by group, and what changed."""
     groups = {}
-    for group in ("all", "dc", "cant_tell", "low", "random", "swept"):
+    for group in ("all", "dc", "cant_tell", "low", "random", "warehouse", "swept"):
         rows = [s for s in sites if group in ("all", s["group"])]
         pairs = [(s["label"], answers["blind"][s["site_id"]]["label"]) for s in rows]
         sure = [p for p in pairs if p[1] != "not_sure"]
