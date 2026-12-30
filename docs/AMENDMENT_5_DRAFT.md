@@ -64,6 +64,11 @@ not reviewed.
   computed until all 119 months are there.
 - **The Sentinel-2 reader was made lighter before the run.** It now downloads each needed block once instead of several
   times. Nine training months, rebuilt with it, gave the same values as the files both methods were tuned on.
+- **Reader change during the download (2026-12-29, 24 of 119 months saved, nothing computed).** The computer crashed and
+  the download was continued. At the same time the reader was changed (commit 300d685): when the host cuts a read off,
+  only that block is read again, where before the whole month started over. A block that keeps failing still stops the
+  month. Training month 2018-06, read again with it, is equal to the saved file for all 192 sites. The 24 months already
+  saved (2017-01 to 2018-11 and 2019-02) were kept as they were.
 - Where two overlapping tiles give a site the same number of clear pixels, which one is used is arbitrary, but the same
   every time for the same sites. The training series was made the same way.
 - Both methods are applied once. Their outputs go into one file, whose hash is recorded. The runner refuses to
