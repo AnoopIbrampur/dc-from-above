@@ -12,11 +12,13 @@ ordinary sites are still false alarms.**
 | Without the one heavily weighted site (434 sites) | 0.479 (0.324 to 0.611) | 0.118 (0.067 to 0.169) |
 
 One site, S0001, stands for a large sampled area and carries about 70% of the data center weight in the main result, so
-the second row is the better guide to ordinary sites. There the model found 17 of 22 data centers with 32 false alarms.
+the second row is the better guide to ordinary sites. The main result is also optimistic: it counts no false alarms from
+the sampled area, and its intervals do not include the uncertainty of scaling up that one site. There the model found 17 of 22 data centers with 32 false alarms.
 The baseline found 17 with 248.
 
 The model's construction start fell inside the photo bracket for 12 of 14 data centers, against 7 for the baseline and
-about 25% by chance. The brackets are wide, with a median of 29 months.
+about 25% by chance. If construction gravel lots are read as car parks, it is 11 against 6. The brackets are wide, with a
+median of 29 months, and were labeled by Claude without an audit.
 
 The test rests on 23 data centers, and the plan asked for at least 30. On the 168 Loudoun training sites, held-out folds
 gave the model an F1 of 0.864 and the baseline 0.684.

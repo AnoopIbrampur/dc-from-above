@@ -18,14 +18,25 @@ committed before the run (`data/derived/s2/test/`), and the calls were committed
 
 ## What limits these results
 
+- **The main F1 is optimistic as an area-wide number.** S0001 adds its weight as a find, but the other swept objects
+  were never run, so no false alarm from the swept area is counted. The first pass labeled 20 swept objects outside the
+  frame as warehouse or other. A single false alarm among them would lower the model's main precision from 0.677 to
+  about 0.45, and its F1 from 0.784 to about 0.61. The baseline would also lose from its own false alarms there. This
+  gap in the design was noticed after scoring, and those objects were not run afterwards.
+- **The main intervals are too narrow.** S0001 is alone in its stratum, so every resample contains it once with the same
+  weight. The intervals leave out how uncertain it is to scale up one find in 40 cells.
 - **Few data centers.** The test has 23, and the plan asked for at least 30. The intervals are wide.
 - **Labels.** Claude labeled the photos and one person audited part of them. They agreed on data center or not for 117
-  of 133 audited sites (kappa 0.59), so some counted errors may be label errors. See `docs/TEST_LABELS.md`.
+  of 133 audited sites (kappa 0.59), but most of that is agreement on sites that are not data centers. Before seeing the
+  first label, the auditor confirmed 15 of the 23 frame sites labeled `dc`. The labels used here still rest mostly on
+  the first labeler. Claude also made the tell marks and hand labels used in training, so the model may partly share
+  that labeler's judgment. See `docs/TEST_LABELS.md`.
 - **Start brackets are wide and unaudited.** The median bracket is 29 months, so a hit does not mean the exact month is
   right. Nine more data centers were already cleared before the first photo and could not be scored. No test of the
   difference in hit rates was registered, and 14 sites are too few to lean on it.
 - **The history is not shown to matter for finding data centers.** The cooling-row probe alone, which uses only the
-  photo, scores an F1 of 0.777 against the model's 0.784.
+  photo, scores an F1 of 0.777 against the model's 0.784. This is not a clean comparison of the two inputs, and
+  cooling rows are also one of the signs used to label a site a data center.
 - **It is weaker than on the training county.** The Loudoun held-out F1 was 0.864, where about half the sites were data
   centers. Here about 5% of ordinary sites are, so false alarms weigh far more.
 
