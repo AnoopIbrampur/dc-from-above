@@ -3,19 +3,25 @@
 Watching Virginia's data-center boom from above, using only free imagery (NAIP, Sentinel-2,
 Sentinel-1, Landsat via Microsoft Planetary Computer) and public records.
 
-**Status: the model is built and frozen, and the test labels have been audited. The one final test, on Prince
-William and Fairfax, has not been run.** It will rest on 23 data centers; the plan asked for at least 30.
+**Status: done. The model was tested once, on Prince William and Fairfax, and beat the baseline. Most of its flags on
+ordinary sites are still false alarms.**
 
-On the 168 Loudoun training sites, scored on held-out folds:
+| Test, 95% intervals in brackets | Model F1 | Baseline F1 |
+|---|---|---|
+| Main result, as registered (435 sites) | 0.784 (0.727 to 0.839) | 0.347 (0.312 to 0.383) |
+| Without the one heavily weighted site (434 sites) | 0.479 (0.324 to 0.611) | 0.118 (0.067 to 0.169) |
 
-| | Data center F1 | Precision | Recall |
-|---|---|---|---|
-| Model (aerial photo embedding plus Sentinel-2 history) | 0.864 | 0.843 | 0.886 |
-| Baseline | 0.684 | 0.593 | 0.810 |
+One site, S0001, stands for a large sampled area and carries about 70% of the data center weight in the main result, so
+the second row is the better guide to ordinary sites. There the model found 17 of 22 data centers with 32 false alarms.
+The baseline found 17 with 248.
 
-These are training-county scores, not the final result. About half of the Loudoun sites are data centers, against
-about 5% of the test sites, so precision will be lower there.
+The model's construction start fell inside the photo bracket for 12 of 14 data centers, against 7 for the baseline and
+about 25% by chance. The brackets are wide, with a median of 29 months.
 
+The test rests on 23 data centers, and the plan asked for at least 30. On the 168 Loudoun training sites, held-out folds
+gave the model an F1 of 0.864 and the baseline 0.684.
+
+- [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md): every test number, the errors and the limits
 - [docs/PREREGISTRATION.md](docs/PREREGISTRATION.md): the test rules, fixed before any test data was looked at
 - [docs/PHASE3.md](docs/PHASE3.md): the frozen model
 - [docs/TEST_LABELS.md](docs/TEST_LABELS.md): how the test area was labeled and audited, and how far the audit goes
