@@ -1,0 +1,13 @@
+{
+ "predictions.csv": "d89edfbdf559d600b40d69bddca02b52a440e22c598057b2c298a393775b5c9f",
+ "sites": 437,
+ "labels": {
+  "test_sites.csv": "dc70ecdc3f587802ec8da99d1d61b2d2611bfca7daa07433bcd2162c757a2178",
+  "test_sites_v2.csv": "7c6e0078e5b79bf095420a771c0ed9fe5d1c56282fed0707f286af7aef5564d0",
+  "start_brackets.csv": "4096f6b00839dab30b13ae776d142692a5360632663ed0b787fc61107d971074",
+  "start_brackets_lots.csv": "af0637e4860d22548465e2f03e1091d1d07e2491469f27d864c3e0451c978065"
+ },
+ "head.pkl": "09ee46bacc3089863a2611a8657b5c8f38afe4bad1004686dbee9a44fc2d6041",
+ "thresholds.json": "2d24da1a23413127a1d7e416fb6ed7c6d206b13bb85f2402f23092af3408d161",
+ "chips_not_2025": []
+}
